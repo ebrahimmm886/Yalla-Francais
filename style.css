@@ -521,7 +521,6 @@ html:root header .nav{
   @view-transition{navigation:none}
   body{background:var(--paper)}
   #stars{display:none}
-  .marquee div{animation:none}
   .panel{transform:none !important}
   .path i{box-shadow:none}
   html .path a.card{box-shadow:none;transition:border-color .2s}
