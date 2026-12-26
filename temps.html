@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوقت والمواعيد | Yalla Français</title>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html" class="active" aria-current="page">الدروس</a><a href="vocab.html">المفردات</a><a href="quiz.html">اختبار</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
+
+<section class="section"><div class="container">
+  <span class="tag">أولى ثانوي</span>
+  <h2 class="title" style="margin-top:10px">Le temps et les rendez-vous — الوقت والمواعيد</h2>
+  <p style="text-align:center;color:var(--muted);margin:-20px 0 30px">دوس على 🔊 عشان تسمع النطق الصح</p>
+
+
+  <div class="card clock-wrap" id="clockApp">
+  <svg id="clock" viewBox="0 0 300 300" role="img" aria-label="ساعة تفاعلية">
+    <circle class="cf" cx="150" cy="150" r="141"/>
+    <g id="ticks"></g><g id="nums"></g>
+    <g id="hHand"><line class="hit" x1="150" y1="150" x2="150" y2="95"/><line class="hh" x1="150" y1="160" x2="150" y2="95"/></g>
+    <g id="mHand"><line class="hit" x1="150" y1="150" x2="150" y2="55"/><line class="mh" x1="150" y1="165" x2="150" y2="52"/></g>
+    <circle class="cc" cx="150" cy="150" r="9"/>
+  </svg>
+
+  <div class="clock-info">
+    <div class="digital" id="digital">08:15 AM</div>
+    <div class="fr" id="frText"></div>
+    <div class="ar" id="arText"></div>
+    <button class="btn red" id="clockSay">🔊 اسمع</button>
+    <p class="hint" style="margin-top:14px">اسحب العقرب الأحمر (الدقايق) أو الأزرق (الساعات) 👆</p>
+    <div class="chips">
+      <button class="chip on" data-p="am">☀️ صباحًا</button>
+      <button class="chip" data-p="pm">🌙 مساءً</button>
+    </div>
+    <div class="chips">
+      <button class="chip" data-m="0">:00</button><button class="chip" data-m="15">:15</button>
+      <button class="chip" data-m="30">:30</button><button class="chip" data-m="45">:45</button>
+    </div>
+    <div class="chips">
+      <button class="chip" data-h="-1">− ساعة</button><button class="chip" data-h="1">+ ساعة</button>
+      <button class="chip" id="nowBtn">🕐 الوقت الحالي</button>
+    </div>
+  </div>
+</div>
+
+<div class="card challenge">
+  <h3>🎯 تحدّي الساعة</h3>
+  <p class="hint" id="chInfo">5 أسئلة: اقرأ الجملة الفرنسية واضبط العقارب عليها، وبعدين دوس تحقق.</p>
+  <div class="q" id="chQ" dir="auto">—</div>
+  <div class="chips">
+    <button class="btn blue" id="chStart">ابدأ التحدي</button>
+    <button class="btn red" id="chCheck" disabled>تحقق ✔️</button>
+    <button class="btn red" id="chSay" disabled>🔊</button>
+  </div>
+  <div class="msg" id="chMsg"></div>
+</div>
+  <div class="grid wide">
+
+    <div class="card">
+      <h3>🕐 L'heure — الساعة</h3>
+      <div class="ph"><div><b dir="ltr">une heure</b><span>ساعة</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">une minute</b><span>دقيقة</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">Quelle heure est-il ?</b><span>الساعة كام؟</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">Il est huit heures</b><span>الساعة تمانية</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">Il est huit heures et quart</b><span>الساعة تمانية وربع</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">Il est huit heures et demie</b><span>الساعة تمانية ونص</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">Il est neuf heures moins le quart</b><span>الساعة تسعة إلا ربع</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">la montre</b><span>ساعة اليد</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">l'horloge</b><span>ساعة حائط</span></div><button class="say">🔊</button></div>
+      <div class="note">
+        💡 <b>تذكّر:</b><br>
+        <b dir="ltr">et quart</b> = وربع &nbsp;·&nbsp; <b dir="ltr">et demie</b> = ونص &nbsp;·&nbsp; <b dir="ltr">moins le quart</b> = إلا ربع
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🌅 Les moments de la journée — أوقات اليوم</h3>
+      <div class="ph"><div><b dir="ltr">le matin</b><span>الصبح</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">l'après-midi</b><span>بعد الضهر</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">le soir</b><span>المسا</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">la nuit</b><span>الليل</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">midi</b><span>الظهر</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">minuit</b><span>نص الليل</span></div><button class="say">🔊</button></div>
+    </div>
+
+    <div class="card">
+      <h3>⏳ Le temps — الزمن</h3>
+      <div class="ph"><div><b dir="ltr">aujourd'hui</b><span>النهارده</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">demain</b><span>بكرة</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">maintenant</b><span>دلوقتي</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">tôt</b><span>بدري</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">tard</b><span>متأخر</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">la journée</b><span>اليوم كله</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">la semaine</b><span>الأسبوع</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">le week-end</b><span>الويك إند</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">le mois</b><span>الشهر</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">l'année</b><span>السنة</span></div><button class="say">🔊</button></div>
+    </div>
+
+    <div class="card">
+      <h3>📅 Les rendez-vous — المواعيد</h3>
+      <div class="ph"><div><b dir="ltr">un rendez-vous</b><span>ميعاد</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">l'emploi du temps</b><span>الجدول</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">être à l'heure</b><span>يجي في الميعاد</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">être en retard</b><span>يتأخر</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">libre</b><span>فاضي</span></div><button class="say">🔊</button></div>
+      <div class="ph"><div><b dir="ltr">occupé</b><span>مشغول</span></div><button class="say">🔊</button></div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:35px">
+    <a class="btn red" href="quiz.html">اختبر نفسك 📝</a>
+    <a class="btn" style="background:var(--card);box-shadow:0 4px 14px #0002" href="lessons.html">رجوع للدروس</a>
+  </div>
+</div></section>
+
+<footer>Yalla Français © 2026، مشروع تخرج</footer>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+(function(){
+  const HW=['','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'];
+  const MW={5:'cinq',10:'dix',20:'vingt',25:'vingt-cinq'};
+  const hourWord=(hh,p)=>hh===12?(p==='pm'?'midi':'minuit'):HW[hh]+(hh===1?' heure':' heures');
+  function fr(hh,mm,p){
+    if(mm===0)return 'Il est '+hourWord(hh,p);
+    if(mm<=30){
+      const base=hourWord(hh,p);
+      if(mm===15)return 'Il est '+base+' et quart';
+      if(mm===30)return 'Il est '+base+(hh===12?' et demi':' et demie');
+      return 'Il est '+base+' '+MW[mm];
+    }
+    const nh=hh%12+1,np=hh===11?(p==='am'?'pm':'am'):p,left=60-mm;
+    return 'Il est '+hourWord(nh,np)+' moins '+(left===15?'le quart':MW[left]);
+  }
+  const AH=['','واحدة','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة','عشرة','حداشر','اتناشر'];
+  const AP={5:'وخمسة',10:'وعشرة',15:'وربع',20:'وتلت',25:'ونص إلا خمسة',30:'ونص',35:'ونص وخمسة'};
+  const AL={40:'إلا تلت',45:'إلا ربع',50:'إلا عشرة',55:'إلا خمسة'};
+  function ar(hh,mm,p){
+    if(mm===0)return 'الساعة '+AH[hh]+(hh===12?(p==='pm'?' الضهر':' بالليل'):'');
+    if(mm<=35)return 'الساعة '+AH[hh]+' '+AP[mm];
+    return 'الساعة '+AH[hh%12+1]+' '+AL[mm];
+  }
+  const pad=n=>String(n).padStart(2,'0');
+
+  const $=id=>document.getElementById(id);
+  const NS='http://www.w3.org/2000/svg';
+  const svg=$('clock'),app=$('clockApp');
+  let h=8,m=15,per='am',drag=null;
+
+  // رسم العلامات والأرقام
+  for(let i=0;i<60;i++){
+    const a=i*6*Math.PI/180,big=i%5===0,r1=big?118:126,r2=134;
+    const l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',150+r1*Math.sin(a));l.setAttribute('y1',150-r1*Math.cos(a));
+    l.setAttribute('x2',150+r2*Math.sin(a));l.setAttribute('y2',150-r2*Math.cos(a));
+    l.setAttribute('class',big?'tk big':'tk');$('ticks').appendChild(l);
+  }
+  for(let n=1;n<=12;n++){
+    const a=n*30*Math.PI/180,t=document.createElementNS(NS,'text');
+    t.setAttribute('x',150+97*Math.sin(a));t.setAttribute('y',150-97*Math.cos(a)+7);
+    t.setAttribute('text-anchor','middle');t.setAttribute('class','nm');
+    t.textContent=n;$('nums').appendChild(t);
+  }
+
+  function render(){
+    $('hHand').setAttribute('transform','rotate('+((h%12)*30+m*0.5)+' 150 150)');
+    $('mHand').setAttribute('transform','rotate('+(m*6)+' 150 150)');
+    $('digital').textContent=pad(h)+':'+pad(m)+(per==='am'?' AM':' PM');
+    $('frText').textContent=fr(h,m,per);
+    $('arText').textContent=ar(h,m,per);
+    document.querySelectorAll('[data-p]').forEach(c=>c.classList.toggle('on',c.dataset.p===per));
+  }
+
+  // تغيير الساعة مع قلب صباحًا/مساءً عند 11↔12
+  function bump(d){
+    if(d>0){if(h===11)per=per==='am'?'pm':'am';h=h%12+1}
+    else{if(h===12)per=per==='am'?'pm':'am';h=(h+10)%12+1}
+  }
+
+  // السحب بالماوس أو اللمس
+  function angleOf(e){
+    const r=svg.getBoundingClientRect();
+    const x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
+    let a=Math.atan2(x,-y)*180/Math.PI;if(a<0)a+=360;return a;
+  }
+  svg.addEventListener('pointerdown',e=>{
+    const g=e.target.closest('#mHand,#hHand');if(!g)return;
+    drag=g.id;svg.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const a=angleOf(e);
+    if(drag==='mHand'){
+      const nm=(Math.round(a/30)*5)%60;
+      if(nm!==m){
+        if(m>=45&&nm<=15)bump(1);else if(m<=15&&nm>=45)bump(-1);
+        m=nm;render();
+      }
+    }else{
+      let nh=Math.round(a/30)%12;if(nh===0)nh=12;
+      if(nh!==h){
+        if((h===11&&nh===12)||(h===12&&nh===11))per=per==='am'?'pm':'am';
+        h=nh;render();
+      }
+    }
+  });
+  ['pointerup','pointercancel'].forEach(ev=>svg.addEventListener(ev,()=>{drag=null}));
+
+  // أزرار سريعة
+  document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{per=b.dataset.p;render()}));
+  document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=+b.dataset.m;render()}));
+  document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{bump(+b.dataset.h);render()}));
+  $('nowBtn').addEventListener('click',()=>{
+    const d=new Date(),h24=d.getHours();
+    per=h24>=12?'pm':'am';h=h24%12||12;m=Math.round(d.getMinutes()/5)*5;
+    if(m===60){m=0;bump(1)}
+    render();
+  });
+  const say=t=>{if(typeof speak==='function')speak(t)};
+  $('clockSay').addEventListener('click',()=>say($('frText').textContent));
+
+  // ===== تحدّي الساعة (5 أسئلة) =====
+  let run=false,q=0,score=0,target=null,tmo=null;
+  const note=(t,c)=>{const e=$('chMsg');e.textContent=t;e.className='msg '+c};
+  function newTarget(){
+    let t,tries=0;
+    do{
+      t={h:1+Math.floor(Math.random()*12),m:5*Math.floor(Math.random()*12),p:Math.random()<.5?'am':'pm'};
+      tries++;
+    }while(target&&fr(t.h,t.m,t.p)===fr(target.h,target.m,target.p)&&tries<20);
+    return t;
+  }
+  function ask(){
+    target=newTarget();
+    $('chQ').textContent=fr(target.h,target.m,target.p);
+    $('chInfo').textContent='سؤال '+q+' من 5 — اضبط العقارب على الوقت ده:';
+    $('chMsg').className='msg';
+  }
+  function finish(){
+    run=false;app.classList.remove('quizing');
+    $('chCheck').disabled=true;$('chSay').disabled=true;$('chStart').textContent='🔁 جرّب تاني';
+    $('chQ').textContent='نتيجتك '+score+' / 5 '+(score>=4?'🎉':'💪');
+    $('chInfo').textContent=window.YF?'اتسجّلت نتيجتك في صفحة حسابك 📊':'برافو على المحاولة!';
+    $('chMsg').className='msg';
+    if(window.YF)YF.addScore(score,5);
+  }
+  $('chStart').addEventListener('click',()=>{
+    clearTimeout(tmo);run=true;q=1;score=0;
+    app.classList.add('quizing');
+    $('chCheck').disabled=false;$('chSay').disabled=false;$('chStart').textContent='إعادة البدء';
+    ask();
+  });
+  $('chSay').addEventListener('click',()=>{if(run&&target)say(fr(target.h,target.m,target.p))});
+  $('chCheck').addEventListener('click',()=>{
+    if(!run||!target)return;
+    const ok=fr(h,m,per)===fr(target.h,target.m,target.p);
+    if(ok){score++;note('✅ صح! برافو','ok')}
+    else note('❌ غلط — الوقت الصح: '+pad(target.h)+':'+pad(target.m),'err');
+    $('chCheck').disabled=true;
+    tmo=setTimeout(()=>{
+      if(q>=5)return finish();
+      q++;ask();$('chCheck').disabled=false;
+    },1600);
+  });
+
+  render();
+})();
+</script>
+<script src="fx.js"></script>
+</body></html>

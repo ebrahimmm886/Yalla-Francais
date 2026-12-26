@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><script>try{if(!localStorage.getItem('sb-byzxyegkxzuklyovdvok-auth-token'))location.replace("welcome.html")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yalla Français | تعلّم الفرنسية للثانوي</title>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html" class="active" aria-current="page">الرئيسية</a><a href="lessons.html">الدروس</a><a href="vocab.html">المفردات</a><a href="quiz.html">اختبار</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
+
+<div class="container">
+<section class="hero2"><h1><span>Yalla</span><br>Français</h1><p>منصة تفاعلية لتعلم اللغة الفرنسية .</p><a class="btn red" id="next" href="salutations.html">ابدأ أول درس</a> <a class="btn" href="quiz.html">حل اختبار</a></section>
+<div class="stage"><div class="panel"><h3>لوحة تقدمك</h3><div class="stat-row"><div><b id="st">0</b>أيام متواصلة</div><div><b id="ls">0 / 8</b>دروس مكتملة</div><div><b id="ts">0</b>اختبارات</div></div><div class="meter"><i id="mt"></i></div></div></div>
+<div class="marquee" aria-hidden="true"><div><span>Bonjour</span><span>Merci</span><span>La famille</span><span>Au revoir</span><span>Enchanté</span><span>À demain</span><span>S’il vous plaît</span><span>Bonne nuit</span></div><div><span>Bonjour</span><span>Merci</span><span>La famille</span><span>Au revoir</span><span>Enchanté</span><span>À demain</span><span>S’il vous plaît</span><span>Bonne nuit</span></div></div>
+<h2 class="title">طريقك من أول كلمة</h2><div class="path"><i></i><a class="card" href="salutations.html"><h3 dir="ltr">Se présenter</h3><p>التحيات والتعارف</p></a><a class="card" href="famille.html"><h3 dir="ltr">La famille</h3><p>الأسرة والأصدقاء</p></a><a class="card" href="nombres.html"><h3 dir="ltr">Les nombres</h3><p>الأرقام</p></a><a class="card" href="couleurs.html"><h3 dir="ltr">Les couleurs</h3><p>الألوان</p></a><a class="card" href="jours.html"><h3 dir="ltr">Les jours</h3><p>الأيام</p></a><a class="card" href="temps.html"><h3 dir="ltr">Le temps</h3><p>الوقت والمواعيد</p></a><a class="card" href="nourriture.html"><h3 dir="ltr">La nourriture</h3><p>الأكل والمشروبات</p></a><a class="card" href="maison.html"><h3 dir="ltr">La maison</h3><p>البيت والغرفة</p></a></div>
+<h2 class="title">كل اللي محتاجه في مكان واحد</h2><div class="bento">
+<a class="card lit" href="vocab.html"><h3>فلاش كاردز</h3><p>اقلب الكارت واعرف المعنى.</p></a>
+<a class="card wide2" href="temps.html"><h3>ساعة تفاعلية</h3><p>حرّك العقارب واسمع الوقت بالفرنساوي.</p></a>
+<a class="card wide2" href="quiz.html"><h3>اختبارات فورية</h3><p>عشر أسئلة عشوائية ونتيجتك على طول.</p></a>
+<a class="card" href="profile.html"><h3>حسابك</h3><p>تابع دروسك ونتايجك.</p></a></div>
+</div>
+<footer>Yalla Français © 2026، مشروع تخرج</footer>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+<script>YF.ready.then(()=>{const P=YF.progress.lessons,ids=Object.keys(YF.LESSONS),k=ids.find(i=>!P.includes(i));if(P.length&&k){const a=document.getElementById("next");a.href=k+".html";a.textContent="كمّل: "+YF.LESSONS[k]}})</script>
+<script>YF.ready.then(()=>{const P=YF.progress,n=Object.keys(YF.LESSONS),d=n.filter(i=>P.lessons.includes(i)).length,$=i=>document.getElementById(i);$("st").textContent=YF.liveStreak();$("ls").textContent=d+" / "+n.length;$("ts").textContent=P.scores.length;$("mt").style.width=d/n.length*100+"%"})</script>
+<script src="fx.js"></script>
+</body></html>

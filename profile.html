@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابي | Yalla Français</title>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html">الدروس</a><a href="vocab.html">المفردات</a><a href="quiz.html">اختبار</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
+
+<section class="section"><div class="container" style="max-width:800px">
+  <h2 class="title" id="hello">...</h2>
+
+  <div class="stat-row">
+    <div class="card"><b id="streak">0</b>🔥 أيام متواصلة</div>
+    <div class="card"><b id="lcount">0</b>📚 دروس مكتملة</div>
+    <div class="card"><b id="tests">0</b>📝 اختبارات</div>
+    <div class="card"><b id="best">—</b>🏆 أفضل نتيجة</div>
+  </div>
+
+  <h3>تقدمك في الدروس</h3>
+  <div class="meter"><i id="meter"></i></div>
+  <div id="lessons"></div>
+
+  <h3 style="margin-top:30px">آخر الاختبارات</h3>
+  <div id="scores"></div>
+
+  <div id="acct" style="text-align:center;margin-top:35px"></div>
+</div></section>
+
+<footer>Yalla Français © 2026، مشروع تخرج</footer>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+<script>
+(async()=>{
+  const $=id=>document.getElementById(id);
+  await YF.ready;
+  const P=YF.progress,u=YF.user;
+  $('hello').textContent=u?('أهلاً '+((u.user_metadata&&u.user_metadata.name)||'يا بطل')+' 👋'):'تقدمك (زائر)';
+
+  const ids=Object.keys(YF.LESSONS),done=ids.filter(i=>P.lessons.includes(i));
+  $('streak').textContent=YF.liveStreak();
+  $('lcount').textContent=done.length+' / '+ids.length;
+  $('tests').textContent=P.scores.length;
+  $('best').textContent=P.scores.length?Math.max(...P.scores.map(x=>Math.round(x.s/x.t*100)))+'%':'—';
+  setTimeout(()=>$('meter').style.width=(done.length/ids.length*100)+'%',100);
+
+  $('lessons').innerHTML=ids.map(i=>`<a class="row" href="${i}.html"><span>${YF.LESSONS[i]}</span><span>${done.includes(i)?'✅':'⬜'}</span></a>`).join('');
+  $('scores').innerHTML=P.scores.length
+    ?[...P.scores].reverse().slice(0,10).map(x=>`<div class="row"><span>${new Date(x.d).toLocaleDateString('ar-EG')}</span><b>${x.s} / ${x.t}</b></div>`).join('')
+    :'<p style="color:var(--muted)">لسه ماعملتش اختبارات.</p>';
+
+  $('acct').innerHTML=u
+    ?'<button class="btn red" id="out">تسجيل الخروج</button>'
+    :'<a class="btn red" href="login.html">سجّل دخول عشان تحفظ تقدمك</a>';
+  $('out')&&$('out').addEventListener('click',async()=>{await YF.signOut();location.href='index.html'});
+})();
+</script>
+<script src="fx.js"></script>
+</body></html>
