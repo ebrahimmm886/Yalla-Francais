@@ -174,3 +174,19 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
   };
 })();
 
+// إظهار زرار الحساب فورًا من آخر مرة
+(function(){
+  const nav=document.querySelector('.nav');
+  if(!nav)return;
+  const temp=document.createElement('a');
+  temp.className='auth-btn';
+  try{
+    const saved=JSON.parse(localStorage.getItem('yf_btn'));
+    if(saved){temp.href=saved.href;temp.textContent=saved.text;nav.appendChild(temp)}
+  }catch(e){}
+  YF.ready.then(()=>{
+    temp.remove();
+    const real=nav.querySelector('.auth-btn');
+    try{if(real)localStorage.setItem('yf_btn',JSON.stringify({href:real.getAttribute('href'),text:real.textContent}))}catch(e){}
+  });
+})();

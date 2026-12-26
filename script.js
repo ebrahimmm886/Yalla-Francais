@@ -97,3 +97,31 @@ document.querySelectorAll('.nb').forEach(c=>c.addEventListener('click',()=>speak
   line.textContent="Aujourd'hui, c'est "+fr[d];
   document.querySelector('.ph[data-d="'+d+'"]')?.classList.add('today');
 })();
+
+//صفحة الترحيب 
+
+(function(){
+  const W=[['Bonjour','صباح الخير'],['Merci','شكرًا'],['Bienvenue','أهلاً بيك'],['Bon courage','شد حيلك'],['Bravo','برافو']];
+  const box=document.getElementById('word');let i=0;
+  setInterval(()=>{
+    box.classList.add('out');
+    setTimeout(()=>{i=(i+1)%W.length;box.children[0].textContent=W[i][0];box.children[1].textContent=W[i][1];box.classList.remove('out')},350);
+  },2600);
+})();
+
+// كارت الكلمات في صفحة الترحيب
+(function(){
+  const box=document.getElementById('word');
+  if(!box)return;
+  const W=[['Bonjour','صباح الخير'],['Merci','شكرًا'],['Bienvenue','أهلاً بيك'],['Bon courage','شد حيلك'],['Bravo','برافو']];
+  let i=0;
+  setInterval(()=>{
+    box.classList.add('out');
+    setTimeout(()=>{
+      i=(i+1)%W.length;
+      box.children[0].textContent=W[i][0];
+      box.children[1].textContent=W[i][1];
+      box.classList.remove('out');
+    },350);
+  },2600);
+})();
