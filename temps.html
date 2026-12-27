@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><script>try{if(!sessionStorage.getItem("seen"))location.replace("welcome.html")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الوقت والمواعيد | Yalla Français</title>
-<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="expect" href="#page-end" blocking="render"></head>
 <body>
-<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html" class="active" aria-current="page">الدروس</a><a href="vocab.html">المفردات</a><a href="quiz.html">اختبار</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
+<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html" class="active">الدروس</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
 
 <section class="section"><div class="container">
   <span class="tag">أولى ثانوي</span>
   <h2 class="title" style="margin-top:10px">Le temps et les rendez-vous — الوقت والمواعيد</h2>
   <p style="text-align:center;color:var(--muted);margin:-20px 0 30px">دوس على 🔊 عشان تسمع النطق الصح</p>
-
 
   <div class="card clock-wrap" id="clockApp">
   <svg id="clock" viewBox="0 0 300 300" role="img" aria-label="ساعة تفاعلية">
@@ -30,7 +28,7 @@
     <div class="fr" id="frText"></div>
     <div class="ar" id="arText"></div>
     <button class="btn red" id="clockSay">🔊 اسمع</button>
-    <p class="hint" style="margin-top:14px">اسحب العقرب الأحمر (الدقايق) أو الأزرق (الساعات) 👆</p>
+    <p class="hint" style="margin-top:14px">اسحب العقرب الأحمر (الدقايق) أو الأزرق (الساعات) </p>
     <div class="chips">
       <button class="chip on" data-p="am">☀️ صباحًا</button>
       <button class="chip" data-p="pm">🌙 مساءً</button>
@@ -40,14 +38,14 @@
       <button class="chip" data-m="30">:30</button><button class="chip" data-m="45">:45</button>
     </div>
     <div class="chips">
-      <button class="chip" data-h="-1">− ساعة</button><button class="chip" data-h="1">+ ساعة</button>
-      <button class="chip" id="nowBtn">🕐 الوقت الحالي</button>
+      <button class="chip" data-h="-1"> ساعة</button><button class="chip" data-h="1">+ ساعة</button>
+      <button class="chip" id="nowBtn"> الوقت الحالي</button>
     </div>
   </div>
 </div>
 
 <div class="card challenge">
-  <h3>🎯 تحدّي الساعة</h3>
+  <h3> تحدّي الساعة</h3>
   <p class="hint" id="chInfo">5 أسئلة: اقرأ الجملة الفرنسية واضبط العقارب عليها، وبعدين دوس تحقق.</p>
   <div class="q" id="chQ" dir="auto">—</div>
   <div class="chips">
@@ -60,7 +58,7 @@
   <div class="grid wide">
 
     <div class="card">
-      <h3>🕐 L'heure — الساعة</h3>
+      <h3> L'heure — الساعة</h3>
       <div class="ph"><div><b dir="ltr">une heure</b><span>ساعة</span></div><button class="say">🔊</button></div>
       <div class="ph"><div><b dir="ltr">une minute</b><span>دقيقة</span></div><button class="say">🔊</button></div>
       <div class="ph"><div><b dir="ltr">Quelle heure est-il ?</b><span>الساعة كام؟</span></div><button class="say">🔊</button></div>
@@ -77,7 +75,7 @@
     </div>
 
     <div class="card">
-      <h3>🌅 Les moments de la journée — أوقات اليوم</h3>
+      <h3> Les moments de la journée — أوقات اليوم</h3>
       <div class="ph"><div><b dir="ltr">le matin</b><span>الصبح</span></div><button class="say">🔊</button></div>
       <div class="ph"><div><b dir="ltr">l'après-midi</b><span>بعد الضهر</span></div><button class="say">🔊</button></div>
       <div class="ph"><div><b dir="ltr">le soir</b><span>المسا</span></div><button class="say">🔊</button></div>
@@ -87,7 +85,7 @@
     </div>
 
     <div class="card">
-      <h3>⏳ Le temps — الزمن</h3>
+      <h3> Le temps — الزمن</h3>
       <div class="ph"><div><b dir="ltr">aujourd'hui</b><span>النهارده</span></div><button class="say">🔊</button></div>
       <div class="ph"><div><b dir="ltr">demain</b><span>بكرة</span></div><button class="say">🔊</button></div>
       <div class="ph"><div><b dir="ltr">maintenant</b><span>دلوقتي</span></div><button class="say">🔊</button></div>
@@ -101,7 +99,7 @@
     </div>
 
     <div class="card">
-      <h3>📅 Les rendez-vous — المواعيد</h3>
+      <h3> Les rendez-vous — المواعيد</h3>
       <div class="ph"><div><b dir="ltr">un rendez-vous</b><span>ميعاد</span></div><button class="say">🔊</button></div>
       <div class="ph"><div><b dir="ltr">l'emploi du temps</b><span>الجدول</span></div><button class="say">🔊</button></div>
       <div class="ph"><div><b dir="ltr">être à l'heure</b><span>يجي في الميعاد</span></div><button class="say">🔊</button></div>
@@ -112,13 +110,9 @@
 
   </div>
 
-  <div style="text-align:center;margin-top:35px">
-    <a class="btn red" href="quiz.html">اختبر نفسك 📝</a>
-    <a class="btn" style="background:var(--card);box-shadow:0 4px 14px #0002" href="lessons.html">رجوع للدروس</a>
-  </div>
 </div></section>
 
-<footer>Yalla Français © 2026، مشروع تخرج</footer>
+<footer></footer>
 <script src="script.js"></script>
 <script src="auth.js"></script>
 
@@ -244,9 +238,9 @@
   }
   function finish(){
     run=false;app.classList.remove('quizing');
-    $('chCheck').disabled=true;$('chSay').disabled=true;$('chStart').textContent='🔁 جرّب تاني';
+    $('chCheck').disabled=true;$('chSay').disabled=true;$('chStart').textContent=' جرّب تاني';
     $('chQ').textContent='نتيجتك '+score+' / 5 '+(score>=4?'🎉':'💪');
-    $('chInfo').textContent=window.YF?'اتسجّلت نتيجتك في صفحة حسابك 📊':'برافو على المحاولة!';
+    $('chInfo').textContent=window.YF?'اتسجّلت نتيجتك في صفحة حسابك ':'برافو على المحاولة!';
     $('chMsg').className='msg';
     if(window.YF)YF.addScore(score,5);
   }
@@ -260,8 +254,8 @@
   $('chCheck').addEventListener('click',()=>{
     if(!run||!target)return;
     const ok=fr(h,m,per)===fr(target.h,target.m,target.p);
-    if(ok){score++;note('✅ صح! برافو','ok')}
-    else note('❌ غلط — الوقت الصح: '+pad(target.h)+':'+pad(target.m),'err');
+    if(ok){score++;note('عاش يكوتش','ok')}
+    else note(' ماغلطش لما قولت انك فاشل: '+pad(target.h)+':'+pad(target.m),'err');
     $('chCheck').disabled=true;
     tmo=setTimeout(()=>{
       if(q>=5)return finish();

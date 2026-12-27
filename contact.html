@@ -1,28 +1,45 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><script>try{if(!sessionStorage.getItem("seen"))location.replace("welcome.html")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تواصل معنا | Yalla Français</title>
-<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&family=Playwrite+FR+Moderne&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="expect" href="#page-end" blocking="render"></head>
+<link rel="stylesheet" href="contact.css">
+<link rel="expect" href="#page-end" blocking="render">
+</head>
 <body>
-<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html">الدروس</a><a href="vocab.html">المفردات</a><a href="quiz.html">اختبار</a><a href="contact.html" class="active" aria-current="page">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
+<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html">الدروس</a><a class="active" href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
 
 <section class="section"><div class="container">
-  <h2 class="title">تواصل معنا ✉️</h2>
-  <form id="contact">
-    <input required placeholder="الاسم">
-    <input required type="email" placeholder="البريد الإلكتروني">
-    <select><option>أولى ثانوي</option><option>تانية ثانوي</option></select>
-    <textarea required rows="5" placeholder="رسالتك..."></textarea>
-    <button class="btn red" type="submit">إرسال</button>
-  </form>
+  <h2 class="title">ابعتلنا كارت </h2>
+  <div class="stage-post">
+    <form id="postcard">
+      <div class="write">
+        <p class="hello" dir="ltr">Cher Yalla Français,</p>
+        <textarea id="pc-body" required maxlength="1000" placeholder="اكتب رسالتك هنا..."></textarea>
+      </div>
+      <div class="side">
+        <div class="stamp" aria-hidden="true"><b>FR</b><small>Poste</small></div>
+        <input id="pc-name" required maxlength="100" placeholder="الاسم">
+        <input id="pc-email" type="email" required maxlength="200" placeholder="البريد الإلكتروني">
+        <select id="pc-grade"><option>أولى ثانوي</option><option>تانية ثانوي</option><option>بتعلم اللغة</option></select>
+        <button class="btn red" type="submit">إرسال</button>
+      </div>
+    </form>
+    <div class="merci" id="merci" hidden>
+      <b dir="ltr">Merci !</b>
+      <p>دوس إرسال في واتساب عشان رسالتك توصلنا.</p>
+      <a class="btn red" id="wa" target="_blank" rel="noopener">افتح واتساب</a>
+      <button class="btn" type="button" id="again">كارت جديد</button>
+    </div>
+  </div>
 </div></section>
 
-<footer>Yalla Français © 2026، مشروع تخرج</footer>
+<footer></footer>
 <script src="script.js"></script>
 <script src="auth.js"></script>
 <script src="fx.js"></script>
-<div id="page-end"></div></body></html>
+<script src="contact.js"></script>
+<div id="page-end"></div>
+</body></html>

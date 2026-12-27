@@ -56,35 +56,6 @@
    });
 })();
 
-// رسم الخط الزجزاج بين الكروت
-(function(){
-  const path=document.querySelector('.path');
-  if(!path)return;
-  const NS='http://www.w3.org/2000/svg';
-  const lines=['base','lit'].map(name=>{
-    const svg=document.createElementNS(NS,'svg');
-    svg.setAttribute('class','zig '+name);
-    svg.setAttribute('aria-hidden','true');
-    const p=document.createElementNS(NS,'path');
-    svg.appendChild(p);path.prepend(svg);
-    return p;
-  });
-  function draw(){
-    const cards=[...path.querySelectorAll('a')];
-    let d='';
-    cards.slice(1).forEach((b,i)=>{
-      const a=cards[i];
-      d+=`M${a.offsetLeft+a.offsetWidth/2} ${a.offsetTop+a.offsetHeight}`+
-         `L${b.offsetLeft+b.offsetWidth/2} ${b.offsetTop} `;
-    });
-    lines.forEach(p=>p.setAttribute('d',d));
-  }
-  draw();
-  addEventListener('resize',draw);
-  addEventListener('load',draw);
-  document.fonts?.ready.then(draw);
-})();
-
 // تنوير الكارت لما الخط يوصله
 (function(){
   const path=document.querySelector('.path');
@@ -102,6 +73,7 @@
 // الفوتر الموحد لكل الصفحات
 (function(){
   const TEXT='Yalla Français © 2027، مشروع تخرج طلاب التربية العملي بكلية التربية جامعة بني سويف، قسم اللغة الفرنسية';
+  if(document.getElementById('google'))return;
   let footer=document.querySelector('footer');
   if(!footer){footer=document.createElement('footer');document.body.appendChild(footer)}
   footer.textContent=TEXT;
@@ -162,17 +134,21 @@
   brand.dir='ltr';
   brand.textContent='Yalla Français';
   document.body.appendChild(brand);
+})();
 
-  // ننقل زرار الوضع بره الشريط قبل ما يختفي
-  const theme=document.getElementById('theme');
-  if(theme)document.body.appendChild(theme);
-
-  const title=document.querySelector('.title');
-  const tabs=document.querySelectorAll('.tab');
-  const name=()=>{
-    const up=document.querySelector('.tab.on')?.dataset.m==='up';
-    if(title)title.textContent=up?'اشترك الآن':'أهلاً بعودتك';
-  };
-  tabs.forEach(t=>t.addEventListener('click',()=>setTimeout(name)));
-  setTimeout(name);
+// كارت الكلمات في صفحة الترحيب
+(function(){
+  const box=document.getElementById('word');
+  if(!box)return;
+  const W=[['Bonjour','صباح الخير'],['Merci','شكرًا'],['Bienvenue','أهلاً بيك'],['Bon courage','شد حيلك'],['Bravo','برافو']];
+  let i=0;
+  setInterval(()=>{
+    box.classList.add('out');
+    setTimeout(()=>{
+      i=(i+1)%W.length;
+      box.children[0].textContent=W[i][0];
+      box.children[1].textContent=W[i][1];
+      box.classList.remove('out');
+    },350);
+  },2600);
 })();

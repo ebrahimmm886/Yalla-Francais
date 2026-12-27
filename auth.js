@@ -2,7 +2,6 @@ const SUPABASE_URL='https://byzxyegkxzuklyovdvok.supabase.co';
 const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
 (function(){
   const LESSONS={salutations:'Se présenter',famille:'La famille',nombres:'Les nombres',couleurs:'Les couleurs',jours:'Les jours',temps:'Le temps',nourriture:'La nourriture',maison:'La maison'};
-  const CONFIGURED=!SUPABASE_URL.startsWith('PASTE');
   const KEY='yf_progress';
   const empty=()=>({lessons:[],scores:[],streak:0,last:''});
   const load=()=>{try{return Object.assign(empty(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return empty()}};
@@ -50,7 +49,6 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
 
   /* ---------- تحميل Supabase ---------- */
   const ready=(async()=>{
-    if(!CONFIGURED)return;
     await new Promise((res,rej)=>{
       const s=document.createElement('script');
       s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
@@ -130,13 +128,13 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
   /* ---------- واجهة تلقائية في كل الصفحات ---------- */
   ready.then(()=>{
     // زرار الحساب في الهيدر
-    const nav=document.querySelector('.nav'),menu=document.getElementById('menu');
+    const nav=document.querySelector('.nav');
     if(nav){
       const a=document.createElement('a');
       a.className='auth-btn';
       a.href=user?'profile.html':'login.html';
       a.textContent=user?(((user.user_metadata&&user.user_metadata.name)||'حسابي').split(' ')[0]):'تسجيل الدخول';
-      nav.insertBefore(a,menu);
+      nav.appendChild(a);
     }
     // زرار "خلّصت الدرس" في صفحات الدروس
     const page=location.pathname.split('/').pop().replace('.html','');
@@ -147,15 +145,15 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
       const render=()=>{
         const d=P.lessons.includes(page);
         b.className='btn '+(d?'is-done':'red');
-        b.textContent=d?'✅ خلّصت الدرس':'☑️ علّم الدرس كمكتمل';
+        b.textContent=d?'خلّصت الدرس':'علّم الدرس كمكتمل';
       };
       render();
       b.addEventListener('click',()=>{
         const on=!P.lessons.includes(page);
         setLesson(page,on);render();
-        toast(on?'برافو! 🔥 '+liveStreak()+' يوم متواصل'+((!user&&CONFIGURED)?' · سجّل دخول عشان تتحفظ':''):'اتشال التعليم');
+        toast(on?'برافو! 🔥 '+liveStreak()+' يوم متواصل'+((!user)?' · سجّل دخول عشان تتحفظ':''):'تصدق أنك فاشل');
       });
-      box.insertBefore(w,box.lastElementChild);
+      box.appendChild(w);
     }
     // علامة ✅ على الدروس المكتملة في صفحة الدروس
     document.querySelectorAll('a.card[href]').forEach(a=>{
@@ -168,7 +166,7 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
   });
 
   window.YF={
-    ready,LESSONS,configured:CONFIGURED,
+    ready,LESSONS,
     get user(){return user},get progress(){return P},
     liveStreak,setLesson,addScore,signUp,signIn,signInGoogle,signOut,sendMessage
   };
@@ -190,3 +188,72 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
     try{if(real)localStorage.setItem('yf_btn',JSON.stringify({href:real.getAttribute('href'),text:real.textContent}))}catch(e){}
   });
 })();
+
+// صورة البروفايل جنب الاسم في الشريط
+(function(){
+  const nav=document.querySelector('.nav');
+  if(!nav)return;
+  const KEY='yf_avatar';
+  let src='';
+  try{src=localStorage.getItem(KEY)||''}catch(e){}
+
+  function paint(){
+    nav.querySelectorAll('.auth-btn').forEach(a=>{
+      let img=a.querySelector('img');
+      if(!src||!a.getAttribute('href').includes('profile')){img?.remove();return}
+      if(!img){img=document.createElement('img');img.alt='';a.prepend(img)}
+      if(img.getAttribute('src')!==src)img.src=src;
+    });
+  }
+  new MutationObserver(paint).observe(nav,{childList:true});
+  paint();
+
+  YF.ready.then(async()=>{
+    const u=YF.user;
+    let found='';
+    if(u){
+      found=(u.user_metadata&&u.user_metadata.avatar_url)||'';
+      try{
+        const s=JSON.parse(localStorage.getItem('sb-byzxyegkxzuklyovdvok-auth-token'));
+        const r=await fetch(`${SUPABASE_URL}/rest/v1/progress?select=avatar&user_id=eq.${u.id}`,
+          {headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+s.access_token}});
+        if(r.ok){const d=await r.json();if(d[0]&&d[0].avatar)found=d[0].avatar}
+        else found=src||found;
+      }catch(e){found=src||found}
+    }
+    src=found;
+    try{src?localStorage.setItem(KEY,src):localStorage.removeItem(KEY)}catch(e){}
+    paint();
+  });
+})();
+
+// اختيار النوع: ذكر أو أنثى
+YF.ready.then(()=>{
+  const u=YF.user;
+  if(!u||document.getElementById('google')||!window.supabase)return;
+
+  const showInPassport=g=>{
+    const fields=document.querySelector('.fields');
+    if(fields)fields.insertAdjacentHTML('beforeend',
+      `<small dir="ltr">Sexe / النوع</small><p>${g==='female'?'أنثى':'ذكر'}</p>`);
+  };
+  const saved=u.user_metadata&&u.user_metadata.gender;
+  if(saved)return showInPassport(saved);
+
+  const box=document.createElement('dialog');
+  box.className='gender';
+  box.innerHTML='<h3>إنت…؟</h3><p>اختار مرة واحدة بس</p><button class="btn" data-g="male">ذكر</button> <button class="btn" data-g="female">أنثى</button><p class="hint" role="status"></p>';
+  document.body.appendChild(box);
+  box.addEventListener('cancel',e=>e.preventDefault());
+  box.showModal();
+
+  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{
+    const gender=b.dataset.g;
+    const{error}=await sb.auth.updateUser({data:{gender}});
+    if(error){console.error(error);box.querySelector('.hint').textContent='ماتحفظش، جرّب تاني';return}
+    u.user_metadata={...u.user_metadata,gender};
+    box.close();
+    showInPassport(gender);
+  }));
+});

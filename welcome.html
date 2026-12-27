@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<script>try{if(localStorage.getItem('sb-byzxyegkxzuklyovdvok-auth-token'))location.replace("index.html")}catch(e){}</script>
+<script>try{sessionStorage.setItem("seen","1")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أهلاً بيك | Yalla Français</title>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
@@ -28,14 +28,10 @@
   </div>
 </main>
 <script>
-(function(){
-  const W=[['Bonjour','صباح الخير'],['Merci','شكرًا'],['Bienvenue','أهلاً بيك'],['Bon courage','شد حيلك'],['Bravo','برافو']];
-  const box=document.getElementById('word');let i=0;
-  setInterval(()=>{
-    box.classList.add('out');
-    setTimeout(()=>{i=(i+1)%W.length;box.children[0].textContent=W[i][0];box.children[1].textContent=W[i][1];box.classList.remove('out')},350);
-  },2600);
-})();
+try{if(localStorage.getItem('sb-byzxyegkxzuklyovdvok-auth-token')){
+  const a=document.querySelector('.wel .btn');a.href='index.html';a.textContent='ادخل الموقع';
+  document.querySelector('.signin').hidden=true;
+}}catch(e){}
 </script>
 <script src="fx.js"></script>
 <div id="page-end"></div>

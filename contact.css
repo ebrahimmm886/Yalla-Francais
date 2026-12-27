@@ -1,0 +1,68 @@
+.stage-post{max-width:860px;margin:auto}
+html #postcard{max-width:none;display:grid;grid-template-columns:1.3fr 1fr;gap:0;padding:12px;border-radius:14px;background:repeating-linear-gradient(-45deg,#d92f3c 0 14px,var(--sheet) 14px 24px,#2443a8 24px 38px,var(--sheet) 38px 48px);box-shadow:0 24px 60px #5b4cf544;rotate:-1deg;transition:translate .7s ease-in,rotate .7s ease-in,scale .7s ease-in,opacity .7s ease-in}
+#postcard.fly{translate:0 -260px;rotate:14deg;scale:.35;opacity:0}
+.write,.side{background:var(--sheet);padding:24px;display:flex;flex-direction:column;gap:12px}
+.write{border-left:2px solid var(--rule)}
+.hello{font-family:'Playwrite FR Moderne',cursive;font-size:1.15rem;line-height:2.4;text-align:left}
+html #postcard textarea{flex:1;min-height:260px;resize:vertical;border:0;border-radius:0;box-shadow:none;padding:0 4px;line-height:36px;color:var(--ink);background:repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);background-attachment:local}
+html #postcard input,html #postcard select{border:0;border-bottom:2px solid var(--rule);border-radius:0;box-shadow:none;background:var(--sheet);color:var(--ink);padding:10px 4px}
+html #postcard :is(input,textarea,select):focus{outline:none;border-color:#8f86ff}
+html #postcard textarea:focus{box-shadow:0 2px 0 #8f86ff}
+.stamp{align-self:flex-end;width:74px;height:88px;display:grid;place-content:center;text-align:center;color:#fff;rotate:4deg;background:linear-gradient(90deg,#2443a8 33%,#6d5cff 33% 66%,#d92f3c 66%);border:5px dotted var(--sheet);outline:1px solid var(--rule)}
+.stamp b{font-size:1.5rem}
+.side .btn{margin-top:auto}
+.merci{text-align:center;padding:50px 20px}
+.merci:not([hidden]){display:grid;gap:14px;justify-items:center}
+.merci b{font-family:'Playwrite FR Moderne',cursive;font-weight:400;font-size:clamp(3rem,10vw,5rem);line-height:2;color:var(--blue)}
+@media(max-width:700px){
+  html #postcard{grid-template-columns:1fr;rotate:0deg}
+  .write{border-left:0;border-bottom:2px solid var(--rule)}
+  .write,.side{padding:16px}
+  html #postcard textarea{min-height:180px}
+}
+.listen{display:grid;justify-items:center;gap:14px;margin-bottom:30px;text-align:center}
+.listen p{font-size:1.3rem;font-weight:700}
+.play{width:96px;height:96px;border-radius:50%;cursor:pointer;font-size:1.8rem;color:#fff;border:6px solid transparent;background:linear-gradient(#5b4cf5,#5b4cf5) padding-box,conic-gradient(#ff6b7d var(--p,0deg),var(--rule) 0) border-box;transition:scale .25s}
+.play:hover{scale:1.08}
+.play.on{animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{box-shadow:0 0 0 0 #6d5cffaa}to{box-shadow:0 0 0 22px #6d5cff00}}
+.skip{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+.skip[hidden],.stage-post.waiting{display:none}
+.stage-post.arrive{animation:arrive 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes arrive{from{opacity:0;translate:0 80px;scale:.85}}
+@media(prefers-reduced-motion:reduce){
+  .play.on,.stage-post.arrive{animation:none}
+}
+html .listen p.ask{display:none;margin:-4px auto 0;max-width:34ch;font-size:clamp(1rem,2.6vw,1.2rem);font-weight:500;line-height:2}
+html .listen p.ask.in{display:block}
+.ask span{display:inline-block;color:var(--blue);opacity:0;animation:word-in .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes word-in{from{opacity:0;translate:0 14px;filter:blur(6px)}to{opacity:1;translate:0;filter:none}}
+@media(prefers-reduced-motion:reduce){
+  .ask span{animation:none;opacity:1}
+}
+.team{text-align:center;margin-bottom:34px}
+.team h3{font-size:1.2rem;color:var(--blue);margin-bottom:10px}
+.team-strip{overflow:hidden;direction:ltr;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.team-track{display:flex;width:max-content;animation:team-slide 30s linear infinite}
+.team-track>div{display:flex}
+.team-track span{padding-inline:28px;font-size:1.3rem;color:var(--muted)}
+@keyframes team-slide{to{transform:translateX(-50%)}}
+@media(max-width:760px){
+  .team-track span{padding-inline:18px;font-size:1.05rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .team-strip{overflow-x:auto}
+  .team-track{animation:none}
+}
+.listen > .play,.listen > p:not(.ask){overflow:hidden;max-height:120px;transition:opacity .5s,max-height .7s .2s,margin .7s .2s,border-width .7s .2s}
+.listen:has(.ask.in) > .play{opacity:0;max-height:0;border-width:0;margin-bottom:-14px;pointer-events:none;visibility:hidden;transition:opacity .5s,max-height .7s .2s,margin .7s .2s,border-width .7s .2s,visibility 0s .9s}
+.listen:has(.ask.in) > p:not(.ask){opacity:0;max-height:0;border-width:0;margin-bottom:-14px;pointer-events:none;visibility:hidden;transition:opacity .5s,max-height .7s .2s,margin .7s .2s,border-width .7s .2s,visibility 0s .9s}
+.listen:has(.ask.in){margin-bottom:20px}
+html .listen p.ask{transition:font-size .7s .2s}
+html .listen p.ask.in{font-size:clamp(1.3rem,3.6vw,2rem);font-weight:700;max-width:28ch}
+html #postcard .write{border-radius:0 16px 16px 0 !important}
+html #postcard .side{border-radius:16px 0 0 16px !important}
+@media(max-width:700px){
+  html #postcard .write{border-radius:16px 16px 0 0 !important}
+  html #postcard .side{border-radius:0 0 16px 16px !important}
+}

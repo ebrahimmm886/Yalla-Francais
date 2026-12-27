@@ -1,19 +1,9 @@
-// الوضع الليلي
-const root=document.documentElement;
-root.dataset.theme=localStorage.getItem('theme')||'light';
-document.getElementById('theme')?.addEventListener('click',()=>{
-  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-  localStorage.setItem('theme',root.dataset.theme);
-});
 // التابات
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   t.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   const f=t.dataset.f;
   if(f)document.querySelectorAll('[data-grade]').forEach(c=>c.style.display=(f==='all'||c.dataset.grade===f)?'':'none');
 }));
-
-// فلاش كاردز
-document.querySelectorAll('.fc').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flip')));
 
 // الاختبار
 const box=document.getElementById('quiz');
@@ -64,17 +54,6 @@ if(box){
   show();
 }
 
-// فورم التواصل
-document.getElementById('contact')?.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const f=e.target,[name,email,grade,body]=f.elements,btn=f.querySelector('[type=submit]');
-  btn.disabled=true;
-  const ok=await YF.sendMessage({name:name.value.trim(),email:email.value.trim(),grade:grade.value,body:body.value.trim()});
-  btn.disabled=false;
-  alert(ok?'رسالتك وصلت، شكرًا!':'الرسالة ماتبعتتش. اتأكد من النت وجرّب تاني.');
-  if(ok)f.reset();
-});
-
 // نطق الجمل بالفرنسي
 const speak=t=>{
   speechSynthesis.cancel();
@@ -96,32 +75,4 @@ document.querySelectorAll('.nb').forEach(c=>c.addEventListener('click',()=>speak
   const d=new Date().getDay();
   line.textContent="Aujourd'hui, c'est "+fr[d];
   document.querySelector('.ph[data-d="'+d+'"]')?.classList.add('today');
-})();
-
-//صفحة الترحيب 
-
-(function(){
-  const W=[['Bonjour','صباح الخير'],['Merci','شكرًا'],['Bienvenue','أهلاً بيك'],['Bon courage','شد حيلك'],['Bravo','برافو']];
-  const box=document.getElementById('word');let i=0;
-  setInterval(()=>{
-    box.classList.add('out');
-    setTimeout(()=>{i=(i+1)%W.length;box.children[0].textContent=W[i][0];box.children[1].textContent=W[i][1];box.classList.remove('out')},350);
-  },2600);
-})();
-
-// كارت الكلمات في صفحة الترحيب
-(function(){
-  const box=document.getElementById('word');
-  if(!box)return;
-  const W=[['Bonjour','صباح الخير'],['Merci','شكرًا'],['Bienvenue','أهلاً بيك'],['Bon courage','شد حيلك'],['Bravo','برافو']];
-  let i=0;
-  setInterval(()=>{
-    box.classList.add('out');
-    setTimeout(()=>{
-      i=(i+1)%W.length;
-      box.children[0].textContent=W[i][0];
-      box.children[1].textContent=W[i][1];
-      box.classList.remove('out');
-    },350);
-  },2600);
 })();

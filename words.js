@@ -40,13 +40,6 @@ let deck=[];
 const ALL=[...LEVELS[1],...LEVELS[2]];
 const next=()=>{if(!deck.length)deck=shuffle(ALL);return deck.pop()};
 
-// العنوان من غير الكلام اللي بين القوسين
-const title=document.querySelector('.title');
-if(title)title.textContent='فلاش كاردز ';
-
-const css=document.createElement('style');
-css.textContent='.grid.flash{gap:clamp(8px,1.6vw,20px)}.flash .fc{height:clamp(120px,18vw,190px);min-width:0}.flash .fc span{font-size:clamp(.95rem,1.8vw,1.4rem);padding:6px;overflow-wrap:anywhere}';
-document.head.appendChild(css);
 grid.classList.add('flash');
 
 // عدد الأعمدة حسب عرض الشاشة، وعدد الصفوف صفين (الموبايل 3 صفوف)

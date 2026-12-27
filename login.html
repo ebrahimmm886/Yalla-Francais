@@ -3,32 +3,38 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تسجيل الدخول | Yalla Français</title>
-<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="login.css">
 <link rel="expect" href="#page-end" blocking="render"></head>
 <body>
-<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html">الدروس</a><a href="vocab.html">المفردات</a><a href="quiz.html">اختبار</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
+<button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button>
 
 <section class="section"><div class="container">
-  <h2 class="title">حسابك في Yalla Français 🎓</h2>
-  <div class="card auth-card">
-    <div class="tabs">
-      <button class="tab on" data-m="in">دخول</button>
-      <button class="tab" data-m="up">حساب جديد</button>
+  <div class="pass" id="pass-card">
+    <div class="pass-main">
+      <p class="pass-head" dir="ltr"><span>Carte d’embarquement</span><span>✈</span></p>
+      <div class="tabs">
+        <button class="tab on" type="button" data-m="in">دخول</button>
+        <button class="tab" type="button" data-m="up">حساب جديد</button>
+      </div>
+      <form id="f">
+        <div class="msg" id="msg"></div>
+        <input id="name" placeholder="اسم المسافر" style="display:none">
+        <input id="email" type="email" required placeholder="البريد الإلكتروني">
+        <input id="pass" type="password" required minlength="6" placeholder="كلمة السر (6 حروف على الأقل)">
+        <button class="btn red" id="go" type="submit">دخول</button>
+      </form>
     </div>
-    <button class="btn" id="google" type="button" style="display:block;width:100%;margin-bottom:16px">الدخول بحساب جوجل</button>
-    <form id="f" style="max-width:none">
-      <div class="msg" id="msg"></div>
-      <input id="name" placeholder="الاسم" style="display:none">
-      <input id="email" type="email" required placeholder="البريد الإلكتروني">
-      <input id="pass" type="password" required minlength="6" placeholder="كلمة السر (6 حروف على الأقل)">
-      <button class="btn red" id="go" type="submit">دخول</button>
-    </form>
+    <div class="pass-stub">
+      <div class="route" dir="ltr"><div><b>CAI</b><small>Le Caire</small></div><i>✈</i><div><b>PAR</b><small>Paris</small></div></div>
+      <dl dir="ltr"><div><dt>Vol</dt><dd>YF 2027</dd></div><div><dt>Classe</dt><dd>Français</dd></div></dl>
+      <button class="btn" id="google" type="button">الدخول بحساب جوجل</button>
+      <div class="bars" aria-hidden="true"></div>
+    </div>
   </div>
 </div></section>
 
-<footer>Yalla Français © 2026، مشروع تخرج</footer>
 <script src="script.js"></script>
 <script src="auth.js"></script>
 <script>
@@ -37,8 +43,7 @@
   let mode='in';
   const say=(t,c)=>{const m=$('msg');m.textContent=t;m.className='msg '+c};
   await YF.ready;
-  if(!YF.configured)say('لازم تحط بيانات Supabase في أول ملف auth.js الأول.','err');
-  else if(YF.user)location.replace('index.html');
+  if(YF.user)location.replace('index.html');
 
   document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
     mode=t.dataset.m;
@@ -56,7 +61,6 @@
 
   $('f').addEventListener('submit',async e=>{
     e.preventDefault();
-    if(!YF.configured)return;
     $('go').disabled=true;
     const email=$('email').value.trim(),pass=$('pass').value;
     const r=mode==='up'?await YF.signUp($('name').value.trim(),email,pass):await YF.signIn(email,pass);
@@ -64,7 +68,8 @@
     if(r.error)return say(r.error,'err');
     if(r.confirm)return say('اتبعتلك إيميل تأكيد، افتحه وبعدين سجّل دخول 📧','ok');
     say('تمام! جاري تحويلك... 🎉','ok');
-    setTimeout(()=>location.href='index.html',700);
+    $('pass-card').classList.add('torn');
+    setTimeout(()=>location.href='index.html',1100);
   });
 })();
 </script>

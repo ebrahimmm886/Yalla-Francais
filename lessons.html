@@ -1,27 +1,37 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><script>try{if(!sessionStorage.getItem("seen"))location.replace("welcome.html")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الدروس | Yalla Français</title>
-<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="expect" href="#page-end" blocking="render"></head>
+<link rel="expect" href="#page-end" blocking="render">
+</head>
 <body>
-<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html" class="active" aria-current="page">الدروس</a><a href="vocab.html">المفردات</a><a href="quiz.html">اختبار</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
-
+<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a class="active" href="lessons.html">الدروس</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
 <section class="section"><div class="container">
-  <h2 class="title">الدروس</h2>
-  <div class="tabs">
-    <button class="tab on" data-f="all">الكل</button>
-    <button class="tab" data-f="1">أولى ثانوي</button>
-    <button class="tab" data-f="2">تانية ثانوي</button>
-  </div>
-  <div class="grid books"><a class="card book c0" href="salutations.html" data-grade="1"><span class="label"><h3 dir="ltr">Se présenter</h3><p>التحيات والتعارف</p><small>أولى ثانوي</small></span></a><a class="card book c1" href="famille.html" data-grade="1"><span class="label"><h3 dir="ltr">La famille</h3><p>الأسرة والأصدقاء</p><small>أولى ثانوي</small></span></a><a class="card book c2" href="nombres.html" data-grade="1"><span class="label"><h3 dir="ltr">Les nombres</h3><p>الأرقام</p><small>أولى ثانوي</small></span></a><a class="card book c3" href="couleurs.html" data-grade="1"><span class="label"><h3 dir="ltr">Les couleurs</h3><p>الألوان</p><small>أولى ثانوي</small></span></a><a class="card book c0" href="jours.html" data-grade="1"><span class="label"><h3 dir="ltr">Les jours</h3><p>الأيام</p><small>أولى ثانوي</small></span></a><a class="card book c1" href="temps.html" data-grade="1"><span class="label"><h3 dir="ltr">Le temps</h3><p>الوقت والمواعيد</p><small>أولى ثانوي</small></span></a><a class="card book c2" href="nourriture.html" data-grade="2"><span class="label"><h3 dir="ltr">La nourriture</h3><p>الأكل والمشروبات</p><small>تانية ثانوي</small></span></a><a class="card book c3" href="maison.html" data-grade="2"><span class="label"><h3 dir="ltr">La maison</h3><p>البيت والغرفة</p><small>تانية ثانوي</small></span></a></div>
+<h2 class="title" id="head">الدروس</h2>
+<div class="grid books" data-view=""><a class="card book c0" href="#manhag"><span class="label"><h3 dir="ltr">Le programme</h3><p>منهج الثانوية العامة</p></span></a><a class="card book c1" href="vocab.html"><span class="label"><h3 dir="ltr">Le vocabulaire</h3><p>المفردات (فلاش كاردز)</p></span></a><a class="card book c2" href="grammar.html"><span class="label"><h3 dir="ltr">La grammaire</h3><p>القواعد</p></span></a><a class="card book c3" href="phonetics.html"><span class="label"><h3 dir="ltr">La phonétique</h3><p>الصوتيات</p></span></a></div>
+<div class="tabs" data-view="#manhag" style="display:none"><a class="btn red" href="#grade1">منهج الصف الأول</a> <a class="btn red" href="#grade2">منهج الصف التاني</a></div>
+<div class="grid books" data-view="#grade" style="display:none"><a class="card book c0" href="salutations.html" data-g="1"><span class="label"><h3 dir="ltr">Se présenter</h3><p>التحيات والتعارف</p></span></a><a class="card book c1" href="famille.html" data-g="1"><span class="label"><h3 dir="ltr">La famille</h3><p>الأسرة والأصدقاء</p></span></a><a class="card book c2" href="nombres.html" data-g="1"><span class="label"><h3 dir="ltr">Les nombres</h3><p>الأرقام</p></span></a><a class="card book c3" href="couleurs.html" data-g="1"><span class="label"><h3 dir="ltr">Les couleurs</h3><p>الألوان</p></span></a><a class="card book c0" href="jours.html" data-g="1"><span class="label"><h3 dir="ltr">Les jours</h3><p>الأيام</p></span></a><a class="card book c1" href="temps.html" data-g="1"><span class="label"><h3 dir="ltr">Le temps</h3><p>الوقت والمواعيد</p></span></a><a class="card book c2" href="nourriture.html" data-g="2"><span class="label"><h3 dir="ltr">La nourriture</h3><p>الأكل والمشروبات</p></span></a><a class="card book c3" href="maison.html" data-g="2"><span class="label"><h3 dir="ltr">La maison</h3><p>البيت والغرفة</p></span></a></div>
 </div></section>
-
-<footer>Yalla Français © 2026، مشروع تخرج</footer>
+<footer></footer>
 <script src="script.js"></script>
 <script src="auth.js"></script>
 <script src="fx.js"></script>
-<div id="page-end"></div></body></html>
+<script>
+(function(){
+  const names={'':'الدروس','#manhag':'منهج الثانوية العامة','#grade1':'منهج الصف الأول','#grade2':'منهج الصف التاني'};
+  function show(){
+    const h=names[location.hash]?location.hash:'';
+    const view=h.startsWith('#grade')?'#grade':h;
+    document.getElementById('head').textContent=names[h];
+    document.querySelectorAll('[data-view]').forEach(e=>e.style.display=e.dataset.view===view?'':'none');
+    document.querySelectorAll('[data-g]').forEach(c=>c.style.display='#grade'+c.dataset.g===h?'':'none');
+    document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+  }
+  addEventListener('hashchange',show);show();
+})();
+</script>
+<div id="page-end"></div>
+</body></html>
