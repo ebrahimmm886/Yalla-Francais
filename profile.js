@@ -100,3 +100,42 @@ hint.textContent='';
   const line=t=>(t+'<'.repeat(36)).slice(0,36);
   document.getElementById('mrz').textContent=line('P<YFR'+who)+'\n'+line(id+'<YFR2027');
 })();
+
+
+// تغيير الاسم: دوس على الاسم
+(async()=>{
+  await YF.ready;
+  const u=YF.user,el=document.getElementById('name');
+  if(!u||!window.supabase)return;
+  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  el.style.cursor='pointer';
+  el.title='دوس عشان تغير اسمك';
+  el.insertAdjacentText('beforeend',' ✎');
+
+  const box=document.createElement('dialog');
+  box.className='name-box';
+  box.innerHTML='<form><h3>غيّر اسمك</h3><p dir="ltr">Comment tu t’appelles ?</p><input maxlength="60" required aria-label="الاسم الجديد"><p class="err" role="status"></p><div><button class="btn red" type="submit">حفظ</button><button class="btn" type="button">إلغاء</button></div></form>';
+  document.body.appendChild(box);
+  const form=box.querySelector('form'),input=box.querySelector('input'),
+        err=box.querySelector('.err'),save=box.querySelector('[type=submit]');
+
+  el.addEventListener('click',()=>{
+    input.value=el.textContent.replace(' ✎','');
+    err.textContent='';
+    box.showModal();
+    input.select();
+  });
+  box.querySelector('[type=button]').addEventListener('click',()=>box.close());
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const name=input.value.trim();
+    if(!name)return;
+    save.disabled=true;
+    const a=await sb.auth.updateUser({data:{name}});
+    const b=a.error?a:await sb.from('progress').update({name}).eq('user_id',u.id);
+    if(b.error){console.error(b.error);err.textContent='الاسم ماتغيرش، جرّب تاني';save.disabled=false;return}
+    location.reload();
+  });
+})();

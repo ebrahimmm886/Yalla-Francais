@@ -152,3 +152,25 @@
     },350);
   },2600);
 })();
+
+
+// أيقونة الموقع في التاب
+['icon','apple-touch-icon'].forEach(rel=>{
+  const link=document.createElement('link');
+  link.rel=rel;
+  link.href='icon.png';
+  document.head.appendChild(link);
+});
+
+// أيقونة جنب اسم الموقع في كل الصفحات
+(function(){
+  const ICON='icon.png'; // اسم ملف الأيقونة بتاعتك
+  document.querySelectorAll('.logo,.auth-brand').forEach(el=>{
+    el.querySelectorAll('img,svg,i').forEach(x=>x.remove());
+    const img=document.createElement('img');
+    img.src=ICON;
+    img.alt='';
+    img.className='logo-icon';
+    el.appendChild(img);
+  });
+})();

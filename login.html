@@ -18,18 +18,20 @@
         <button class="tab on" type="button" data-m="in">دخول</button>
         <button class="tab" type="button" data-m="up">حساب جديد</button>
       </div>
+      <button class="btn" id="google" type="button"><i class="fa-brands fa-google" aria-hidden="true"></i> المتابعة بحساب جوجل</button>
+      <p class="or">أو بالإيميل</p>
       <form id="f">
         <div class="msg" id="msg"></div>
-        <input id="name" placeholder="اسم المسافر" style="display:none">
+        <input id="name" placeholder="اسمك" style="display:none">
         <input id="email" type="email" required placeholder="البريد الإلكتروني">
         <input id="pass" type="password" required minlength="6" placeholder="كلمة السر (6 حروف على الأقل)">
+        <button class="forgot" id="forgot" type="button">نسيت كلمة السر؟</button>
         <button class="btn red" id="go" type="submit">دخول</button>
       </form>
     </div>
     <div class="pass-stub">
       <div class="route" dir="ltr"><div><b>CAI</b><small>Le Caire</small></div><i>✈</i><div><b>PAR</b><small>Paris</small></div></div>
       <dl dir="ltr"><div><dt>Vol</dt><dd>YF 2027</dd></div><div><dt>Classe</dt><dd>Français</dd></div></dl>
-      <button class="btn" id="google" type="button">الدخول بحساب جوجل</button>
       <div class="bars" aria-hidden="true"></div>
     </div>
   </div>
@@ -57,6 +59,21 @@
   $('google').addEventListener('click',async()=>{
     const r=await YF.signInGoogle();
     if(r.error)say(r.error,'err');
+  });
+
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>$('forgot').hidden=t.dataset.m==='up'));
+  if(location.hash==='#up')$('forgot').hidden=true;
+  $('forgot').addEventListener('click',async()=>{
+    const email=$('email').value.trim();
+    if(!email||!$('email').checkValidity())return say('اكتب إيميلك الأول وبعدين دوس "نسيت كلمة السر"','err');
+    if(!location.protocol.startsWith('http'))return say('افتح الموقع من سيرفر، مش من الملف مباشرة','err');
+    $('forgot').disabled=true;
+    const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:new URL('reset.html',location.href).href});
+    $('forgot').disabled=false;
+    if(error){console.error(error);return say('الإيميل ماتبعتش، جرّب تاني بعد شوية','err')}
+    try{sessionStorage.setItem('reset_email',email)}catch(e){}
+    location.href='reset.html';
   });
 
   $('f').addEventListener('submit',async e=>{
