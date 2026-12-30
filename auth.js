@@ -262,3 +262,14 @@ YF.ready.then(()=>{
     showInPassport(gender);
   }));
 });
+
+// زرار الداشبورد للمدرسين بس
+YF.ready.then(async()=>{
+  const links=document.getElementById('links');
+  if(!links||!YF.user||!(await YF.client.rpc('is_teacher')).data)return;
+  const a=document.createElement('a');
+  a.href='dashboard.html';
+  a.textContent='تحكم';
+  if(location.pathname.endsWith('dashboard.html'))a.className='active';
+  links.appendChild(a);
+});
