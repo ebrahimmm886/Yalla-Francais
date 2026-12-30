@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المدرس | Yalla Français</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="expect" href="#page-end" blocking="render">
+</head>
+<body>
+<header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html">الدروس</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
+
+<section class="section"><div class="container">
+  <h1 class="title">لوحة المدرس</h1>
+  <p class="dash-state" id="state" role="status">لحظة...</p>
+  <div id="dash" hidden>
+    <div class="stat-row">
+      <div class="card"><b id="s-students">0</b>طلاب</div>
+      <div class="card"><b id="s-week">0</b>نشطين آخر 7 أيام</div>
+      <div class="card"><b id="s-lessons">0</b>متوسط الدروس</div>
+      <div class="card"><b id="s-score">—</b>متوسط الاختبارات</div>
+    </div>
+    <h2>الطلاب</h2>
+    <input id="search" type="search" placeholder="دوّر على طالب بالاسم">
+    <div class="table-wrap"><table><thead><tr><th>الطالب</th><th>الدروس</th><th>أفضل نتيجة</th><th>أيام متواصلة</th><th>آخر نشاط</th></tr></thead><tbody id="students"></tbody></table></div>
+    <h2>تعليقات الطلاب</h2>
+    <div id="reviews-list"></div>
+    <h2>رسايل الطلاب</h2>
+    <div id="messages"></div>
+  </div>
+</div></section>
+
+<footer></footer>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+<script src="fx.js"></script>
+<script src="dashboard.js"></script>
+<script src="editor.js"></script>
+<script src="recorder.js"></script>
+<div id="page-end"></div>
+</body></html>

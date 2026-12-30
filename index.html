@@ -28,7 +28,7 @@
 <footer></footer>
 <script src="script.js"></script>
 <script src="auth.js"></script>
-<script>YF.ready.then(()=>{const P=YF.progress.lessons,ids=Object.keys(YF.LESSONS),k=ids.find(i=>!P.includes(i));if(P.length&&k){const a=document.getElementById("next");a.href=k+".html";a.textContent="كمّل: "+YF.LESSONS[k]}})</script>
+<script>YF.ready.then(()=>{const P=YF.progress.lessons,ids=Object.keys(YF.LESSONS),k=ids.find(i=>!P.includes(i));if(P.length&&k){const a=document.getElementById("next");a.href=YF.href(k);a.textContent="كمّل: "+YF.LESSONS[k]}})</script>
 <script>YF.ready.then(()=>{const P=YF.progress,n=Object.keys(YF.LESSONS),d=n.filter(i=>P.lessons.includes(i)).length,$=i=>document.getElementById(i);$("st").textContent=YF.liveStreak();$("ls").textContent=d+" / "+n.length;$("ts").textContent=P.scores.length;$("mt").style.width=d/n.length*100+"%"})</script>
 <script src="fx.js"></script>
 <script src="comments.js"></script>

@@ -54,17 +54,30 @@ if(box){
   show();
 }
 
-// نطق الجمل بالفرنسي
-const speak=t=>{
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);
+// النطق: تسجيل المدرس لو موجود، وإلا صوت المتصفح
+const spoken=t=>t.replace(/…/g,'').replace(/\(e\)/g,'').replace(/\s*\/\s*/g,', ').replace(/\s+/g,' ').trim();
+const sayKey=t=>spoken(t).toLowerCase();
+const clips={}; // تسجيلات المدرس، بتتحمّل من auth.js
+let playing;
+const robot=t=>{
+  const u=new SpeechSynthesisUtterance(spoken(t));
   u.lang='fr-FR';u.rate=.85;
   speechSynthesis.speak(u);
 };
-document.querySelectorAll('.say').forEach(b=>b.addEventListener('click',()=>{
-  speak(b.parentElement.querySelector('b').textContent
-    .replace('…','').replace(/\(e\)/g,'').replace(/\s*\/\s*/g,', '));
-}));
+const speak=t=>{
+  speechSynthesis.cancel();
+  if(playing)playing.pause();
+  playing=clips[sayKey(t)];
+  if(!playing)return robot(t);
+  playing.currentTime=0;
+  playing.play().catch(e=>{if(e.name!=='AbortError')robot(t)});
+};
+// تحميل تسجيلات الصفحة بدري عشان تشتغل من غير تأخير
+const preloadClips=()=>document.querySelectorAll('.ph b,.bubble b,[data-say]').forEach(e=>{
+  const a=clips[sayKey(e.dataset.say||e.textContent)];
+  if(a&&a.preload!=='auto'){a.preload='auto';a.load()}
+});
+document.querySelectorAll('.say').forEach(b=>b.addEventListener('click',()=>speak(b.parentElement.querySelector('b').textContent)));
 document.querySelectorAll('.nb').forEach(c=>c.addEventListener('click',()=>speak(c.dataset.say)));
 
 // تمييز اليوم الحالي في صفحة الأيام

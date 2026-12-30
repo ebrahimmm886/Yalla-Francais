@@ -47,6 +47,51 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
     await push();
   }
 
+  /* ---------- دروس المدرس: رقمها u-1 و u-2 ... ---------- */
+  const extra=[];
+  const href=id=>id.startsWith('u-')?'lesson.html?id='+id:id+'.html';
+  const fromHref=h=>h.startsWith('lesson.html?id=')?h.split('=')[1]:h.replace('.html','');
+  const file=location.pathname.split('/').pop().replace('.html','');
+  const current=file==='lesson'?new URLSearchParams(location.search).get('id'):file;
+  async function loadLessons(){
+    const{data,error}=await sb.from('lessons').select('id,title,title_ar,grade').eq('published',true).order('id');
+    if(error){console.error(error);return}
+    data.forEach(l=>{const id='u-'+l.id;extra.push({...l,id});LESSONS[id]=l.title});
+  }
+  function drawLessons(){
+    const path=document.querySelector('.path'),books=document.querySelector('.books[data-view="#grade"]');
+    extra.forEach((l,i)=>{
+      [path,books].filter(Boolean).forEach(box=>{
+        const a=document.createElement('a'),h=document.createElement('h3'),p=document.createElement('p');
+        a.href=href(l.id);h.dir='ltr';h.textContent=l.title;p.textContent=l.title_ar;
+        if(box===path){a.className='card';a.append(h,p)}
+        else{
+          a.className='card book c'+i%4;a.dataset.g=l.grade;
+          const s=document.createElement('span');s.className='label';s.append(h,p);a.append(s);
+        }
+        box.appendChild(a);
+      });
+    });
+    if(extra.length){dispatchEvent(new Event('hashchange'));dispatchEvent(new Event('scroll'))}
+  }
+
+  // لينك YouTube أو Drive ← لينك العرض جوه الصفحة
+  function embed(url){
+    const y=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+    if(y)return'https://www.youtube-nocookie.com/embed/'+y[1];
+    const d=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+    return d?'https://drive.google.com/file/d/'+d[1]+'/preview':'';
+  }
+
+  async function loadClips(){
+    const{data,error}=await sb.from('recordings').select('text,path');
+    if(error){console.error(error);return}
+    data.forEach(r=>{
+      const a=new Audio();a.preload='none';a.src=sb.storage.from('audio').getPublicUrl(r.path).data.publicUrl;
+      clips[r.text]=a;
+    });
+  }
+
   /* ---------- تحميل Supabase ---------- */
   const ready=(async()=>{
     await new Promise((res,rej)=>{
@@ -58,7 +103,7 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
     sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
     const{data}=await sb.auth.getSession();
     user=(data.session&&data.session.user)||null;
-    if(user)await pull();
+    await Promise.all([loadLessons(),loadClips(),user&&pull()]);
   })().catch(e=>console.error(e));
 
   /* ---------- حسابات ---------- */
@@ -151,7 +196,7 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
   ready.then(()=>{
     account();
     // زرار "خلّصت الدرس" في صفحات الدروس
-    const page=location.pathname.split('/').pop().replace('.html','');
+    const page=current;
     if(LESSONS[page]){
       const box=document.querySelector('.section .container');
       const w=document.createElement('div');w.className='done-wrap';
@@ -169,9 +214,10 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
       });
       box.appendChild(w);
     }
+    drawLessons();
     // علامة ✅ على الدروس المكتملة في صفحة الدروس
     document.querySelectorAll('a.card[href]').forEach(a=>{
-      const id=a.getAttribute('href').replace('.html','');
+      const id=fromHref(a.getAttribute('href'));
       if(LESSONS[id]&&P.lessons.includes(id)){
         a.classList.add('done');
         a.insertAdjacentHTML('afterbegin','<span class="chk"></span>');
@@ -180,7 +226,7 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
   });
 
   window.YF={
-    ready,LESSONS,
+    ready,LESSONS,href,current,embed,
     get client(){return sb},get user(){return user},get progress(){return P},
     liveStreak,setLesson,addScore,signUp,signIn,signInGoogle,signOut,sendMessage
   };

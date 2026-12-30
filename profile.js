@@ -13,14 +13,15 @@
   $('tests').textContent=P.scores.length;
   if(P.scores.length)$('best').textContent=Math.max(...P.scores.map(x=>Math.round(x.s/x.t*100)))+'%';
 
+  const safe=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
   $('stamps').innerHTML=ids.map((id,i)=>{
     const ok=done.includes(id);
-    return `<a class="visa${ok?' ok':''}" href="${id}.html" style="--r:${(i%3-1)*8}deg;animation-delay:${i*.08}s"><b dir="ltr">${YF.LESSONS[id]}</b><small>${ok?'Validé':'لسه'}</small></a>`;
+    return `<a class="visa${ok?' ok':''}" href="${YF.href(id)}" style="--r:${(i%3-1)*8}deg;animation-delay:${i*.08}s"><b dir="ltr">${safe(YF.LESSONS[id])}</b><small>${ok?'Validé':'لسه'}</small></a>`;
   }).join('');
 
   const next=ids.find(i=>!done.includes(i));
   const act=$('actions');
-  if(next)act.insertAdjacentHTML('beforeend',`<a class="btn red" href="${next}.html">خد الختم الجاي</a>`);
+  if(next)act.insertAdjacentHTML('beforeend',`<a class="btn red" href="${YF.href(next)}">خد الختم الجاي</a>`);
   act.insertAdjacentHTML('beforeend',u?'<button class="btn" type="button" id="out">تسجيل الخروج</button>':'<a class="btn" href="login.html">سجّل دخول عشان تحفظ أختامك</a>');
   $('out')?.addEventListener('click',async()=>{
     await YF.signOut();

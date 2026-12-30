@@ -316,3 +316,15 @@ html .card.done .chk::after{content:"Validé";font-size:.85rem;font-weight:700;l
 .logo-icon{width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle;margin-left:10px}
 html body .logo{direction:ltr !important}
 html body .logo-icon{margin:0 0 0 10px}
+
+/* أقسام المدرس في صفحة الدرس */
+.teacher-block{margin-top:22px}
+.talk{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.talk.reply{flex-direction:row-reverse}
+.bubble{max-width:80%;padding:10px 18px;border:1px solid var(--rule);border-radius:20px;display:grid;overflow-wrap:anywhere;white-space:pre-line}
+.talk.reply .bubble{border-color:#8f86ff}
+.bubble b{color:var(--blue)}
+.bubble small,.bubble span{color:var(--muted)}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:20px}
+.quiz-q{margin-bottom:18px}
+.quiz-result{text-align:center;font-weight:700}

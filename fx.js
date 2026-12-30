@@ -148,3 +148,8 @@
     el.appendChild(img);
   });
 })();
+
+// تعديلات المدرس على صفحات الدروس
+if(window.YF&&YF.LESSONS[location.pathname.split('/').pop().replace('.html','')]){
+  const s=document.createElement('script');s.src='content.js';document.body.appendChild(s);
+}

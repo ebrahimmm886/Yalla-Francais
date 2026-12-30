@@ -1,0 +1,49 @@
+#dash h2{margin:32px 0 12px;font-size:1.25rem}
+.dash-state{text-align:center;color:var(--muted)}
+.table-wrap{overflow:auto;max-height:420px;margin-top:10px;border:1px solid var(--rule);border-radius:20px;background:var(--sheet)}
+.table-wrap table{width:100%;min-width:560px;border-collapse:collapse}
+.table-wrap th,.table-wrap td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--rule)}
+.table-wrap th{position:sticky;top:0;background:var(--sheet);color:var(--blue)}
+#search{width:100%}
+.item{margin-bottom:12px;overflow-wrap:anywhere}
+.item small{display:block;color:var(--muted)}
+.item p{margin:6px 0 10px}
+.mail{color:var(--blue);text-decoration:underline}
+
+/* محرر الدروس */
+#dash h3{margin:20px 0 8px;font-size:1rem}
+.pick{width:100%}
+.lesson-form{display:grid;gap:8px;margin-top:10px}
+.lesson-form[hidden],details[hidden]{display:none}
+.block,#dash details{margin-bottom:14px}
+.block small{color:var(--muted)}
+.block-title{width:100%;margin:6px 0 12px;font-weight:700}
+.line{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.line>input,.line>textarea{flex:1 1 200px;min-width:0}
+.line.off input{opacity:.45}
+.question{flex:1 1 260px;display:grid;gap:6px}
+.choice{display:flex;align-items:center;gap:8px}
+.choice input[type=radio]{width:22px;height:22px;flex:none}
+.choice input:not([type=radio]),.block>div>input{flex:1;width:100%}
+.block-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+
+/* تسجيل النطق */
+.say-text{flex:1 1 160px;overflow-wrap:anywhere;color:var(--blue)}
+.line small{color:var(--muted)}
+.line [hidden]{display:none}
+
+/* شريط تمرير من غير أسهم وجوه الإطار */
+.table-wrap::-webkit-scrollbar{width:6px;height:6px}
+.table-wrap::-webkit-scrollbar-button{display:none}
+.table-wrap::-webkit-scrollbar-track{background:transparent;margin:18px}
+.table-wrap::-webkit-scrollbar-thumb{background:#5b4cf5;border-radius:10px}
+@supports not selector(::-webkit-scrollbar){
+  .table-wrap{scrollbar-width:thin;scrollbar-color:#5b4cf5 transparent}
+}
+
+/* زرار المعاينة عايم تحت على الشمال */
+#dash .block-actions > a.btn{position:fixed;left:18px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:90;box-shadow:0 8px 24px #5b4cf573}
+@media(max-width:760px){
+  #dash .block-actions > a.btn{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+}
