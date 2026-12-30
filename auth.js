@@ -95,7 +95,7 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
     clearTimeout(timer);await push();
     if(sb)await sb.auth.signOut();
     user=null;P=empty();
-    try{localStorage.removeItem(KEY)}catch(e){}
+    try{localStorage.removeItem(KEY);localStorage.removeItem(CACHE)}catch(e){}
   }
 
   async function sendMessage(m){
@@ -125,17 +125,31 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
     clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800);
   }
 
+  /* ---------- زرار الحساب: يظهر فورًا من آخر مرة وبعدين يتحدّث ---------- */
+  const nav=document.querySelector('.nav'),CACHE='yf_btn';
+  function drawButton(d){
+    if(!nav||!d)return;
+    let a=nav.querySelector('.auth-btn');
+    if(!a){a=document.createElement('a');a.className='auth-btn';nav.appendChild(a)}
+    a.href=d.href;a.textContent=d.text;
+    if(d.img){const i=document.createElement('img');i.alt='';i.src=d.img;a.prepend(i)}
+  }
+  try{drawButton(JSON.parse(localStorage.getItem(CACHE)))}catch(e){}
+  async function account(){
+    if(!nav)return;
+    const meta=(user&&user.user_metadata)||{};
+    const d=user?{href:'profile.html',text:(meta.name||meta.full_name||'حسابي').split(' ')[0],img:meta.avatar_url||''}:{href:'login.html',text:'تسجيل الدخول'};
+    if(user){
+      const{data}=await sb.from('progress').select('avatar').eq('user_id',user.id).maybeSingle();
+      if(data&&data.avatar)d.img=data.avatar;
+    }
+    drawButton(d);
+    try{localStorage.setItem(CACHE,JSON.stringify(d))}catch(e){}
+  }
+
   /* ---------- واجهة تلقائية في كل الصفحات ---------- */
   ready.then(()=>{
-    // زرار الحساب في الهيدر
-    const nav=document.querySelector('.nav');
-    if(nav){
-      const a=document.createElement('a');
-      a.className='auth-btn';
-      a.href=user?'profile.html':'login.html';
-      a.textContent=user?(((user.user_metadata&&user.user_metadata.name)||'حسابي').split(' ')[0]):'تسجيل الدخول';
-      nav.appendChild(a);
-    }
+    account();
     // زرار "خلّصت الدرس" في صفحات الدروس
     const page=location.pathname.split('/').pop().replace('.html','');
     if(LESSONS[page]){
@@ -160,71 +174,16 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
       const id=a.getAttribute('href').replace('.html','');
       if(LESSONS[id]&&P.lessons.includes(id)){
         a.classList.add('done');
-        a.insertAdjacentHTML('afterbegin','<span class="chk">✅</span>');
+        a.insertAdjacentHTML('afterbegin','<span class="chk"></span>');
       }
     });
   });
 
   window.YF={
     ready,LESSONS,
-    get user(){return user},get progress(){return P},
+    get client(){return sb},get user(){return user},get progress(){return P},
     liveStreak,setLesson,addScore,signUp,signIn,signInGoogle,signOut,sendMessage
   };
-})();
-
-// إظهار زرار الحساب فورًا من آخر مرة
-(function(){
-  const nav=document.querySelector('.nav');
-  if(!nav)return;
-  const temp=document.createElement('a');
-  temp.className='auth-btn';
-  try{
-    const saved=JSON.parse(localStorage.getItem('yf_btn'));
-    if(saved){temp.href=saved.href;temp.textContent=saved.text;nav.appendChild(temp)}
-  }catch(e){}
-  YF.ready.then(()=>{
-    temp.remove();
-    const real=nav.querySelector('.auth-btn');
-    try{if(real)localStorage.setItem('yf_btn',JSON.stringify({href:real.getAttribute('href'),text:real.textContent}))}catch(e){}
-  });
-})();
-
-// صورة البروفايل جنب الاسم في الشريط
-(function(){
-  const nav=document.querySelector('.nav');
-  if(!nav)return;
-  const KEY='yf_avatar';
-  let src='';
-  try{src=localStorage.getItem(KEY)||''}catch(e){}
-
-  function paint(){
-    nav.querySelectorAll('.auth-btn').forEach(a=>{
-      let img=a.querySelector('img');
-      if(!src||!a.getAttribute('href').includes('profile')){img?.remove();return}
-      if(!img){img=document.createElement('img');img.alt='';a.prepend(img)}
-      if(img.getAttribute('src')!==src)img.src=src;
-    });
-  }
-  new MutationObserver(paint).observe(nav,{childList:true});
-  paint();
-
-  YF.ready.then(async()=>{
-    const u=YF.user;
-    let found='';
-    if(u){
-      found=(u.user_metadata&&u.user_metadata.avatar_url)||'';
-      try{
-        const s=JSON.parse(localStorage.getItem('sb-byzxyegkxzuklyovdvok-auth-token'));
-        const r=await fetch(`${SUPABASE_URL}/rest/v1/progress?select=avatar&user_id=eq.${u.id}`,
-          {headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+s.access_token}});
-        if(r.ok){const d=await r.json();if(d[0]&&d[0].avatar)found=d[0].avatar}
-        else found=src||found;
-      }catch(e){found=src||found}
-    }
-    src=found;
-    try{src?localStorage.setItem(KEY,src):localStorage.removeItem(KEY)}catch(e){}
-    paint();
-  });
 })();
 
 // اختيار النوع: ذكر أو أنثى
@@ -247,7 +206,7 @@ YF.ready.then(()=>{
   box.addEventListener('cancel',e=>e.preventDefault());
   box.showModal();
 
-  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const sb=YF.client;
   box.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{
     const gender=b.dataset.g;
     const{error}=await sb.auth.updateUser({data:{gender}});

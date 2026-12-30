@@ -16,7 +16,9 @@
   const panel=document.querySelector('.panel'),path=document.querySelector('.path');
   function onScroll(){
     if(panel&&!still)panel.style.setProperty('--t',Math.max(0,18-scrollY/20)+'deg');
-    if(path){const r=path.getBoundingClientRect();path.style.setProperty('--p',Math.min(100,Math.max(0,(innerHeight*.7-r.top)/r.height*100))+'%')}
+    if(path){const r=path.getBoundingClientRect();const reach=innerHeight*.7-r.top;
+      path.style.setProperty('--p',Math.min(100,Math.max(0,reach/r.height*100))+'%');
+      path.querySelectorAll('a').forEach(c=>c.classList.toggle('reached',reach>c.offsetTop))}
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
@@ -54,20 +56,6 @@
     ));
     t.finished.finally(()=>h.classList.remove('switching'));
    });
-})();
-
-// تنوير الكارت لما الخط يوصله
-(function(){
-  const path=document.querySelector('.path');
-  if(!path)return;
-  const cards=path.querySelectorAll('a');
-  function mark(){
-    const reach=innerHeight*.7-path.getBoundingClientRect().top;
-    cards.forEach(c=>c.classList.toggle('reached',reach>c.offsetTop));
-  }
-  addEventListener('scroll',mark,{passive:true});
-  addEventListener('resize',mark);
-  mark();
 })();
 
 // الفوتر الموحد لكل الصفحات
@@ -124,18 +112,6 @@
   document.body.appendChild(btn);
 })();
 
-// صفحة تسجيل الدخول
-(function(){
-  if(!document.getElementById('google'))return;
-  document.body.classList.add('auth');
-
-  const brand=document.createElement('p');
-  brand.className='auth-brand';
-  brand.dir='ltr';
-  brand.textContent='Yalla Français';
-  document.body.appendChild(brand);
-})();
-
 // كارت الكلمات في صفحة الترحيب
 (function(){
   const box=document.getElementById('word');
@@ -153,7 +129,6 @@
   },2600);
 })();
 
-
 // أيقونة الموقع في التاب
 ['icon','apple-touch-icon'].forEach(rel=>{
   const link=document.createElement('link');
@@ -166,7 +141,6 @@
 (function(){
   const ICON='icon.png'; // اسم ملف الأيقونة بتاعتك
   document.querySelectorAll('.logo,.auth-brand').forEach(el=>{
-    el.querySelectorAll('img,svg,i').forEach(x=>x.remove());
     const img=document.createElement('img');
     img.src=ICON;
     img.alt='';

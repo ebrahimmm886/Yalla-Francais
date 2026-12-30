@@ -1,7 +1,7 @@
 (async()=>{
   await YF.ready;
   if(!window.supabase)return;
-  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),u=YF.user;
+  const sb=YF.client,u=YF.user;
   const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 
   // صفحة كتابة الرأي

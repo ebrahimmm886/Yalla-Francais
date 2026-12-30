@@ -36,19 +36,12 @@
   .photo{width:88px;height:109px}
   .stamps{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 }
-@media(prefers-reduced-motion:reduce){.passport,.visa.ok{animation:none}}
-
-
-/* أيقونة الكاميرا على الصورة */
-.photo.can{position:relative}
-.photo.can::after{
-  content:"";position:absolute;top:-10px;left:-10px;
-  width:32px;height:32px;border-radius:50%;border:2px solid #fff;
-  background:#5b4cf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/18px no-repeat;
+@media(prefers-reduced-motion:reduce){
+  .passport,.visa.ok{animation:none}
 }
-.photo-hint:empty{display:none} 
-
-/* نافذة تغيير الاسم */
+.photo.can{position:relative}
+.photo.can::after{content:"";position:absolute;top:-10px;left:-10px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#5b4cf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/18px no-repeat}
+.photo-hint:empty{display:none}
 .name-box{margin:auto;padding:0;width:min(400px,90%);border-radius:28px;border:1px solid #8f86ff88;background:var(--sheet);color:var(--ink);box-shadow:0 30px 80px #5b4cf566}
 .name-box[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
 .name-box::backdrop{background:#05050cbb;backdrop-filter:blur(8px)}

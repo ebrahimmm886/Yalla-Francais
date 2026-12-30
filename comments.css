@@ -9,4 +9,7 @@
 .review .letter{display:grid;place-items:center;background:#5b4cf5;color:#fff;font-weight:700}
 .review p{color:var(--muted);overflow-wrap:anywhere}
 .reviews-add{text-align:center;margin-top:18px}
-@media(prefers-reduced-motion:reduce){.reviews-track{animation:none}.reviews-strip{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){
+  .reviews-track{animation:none}
+  .reviews-strip{overflow-x:auto}
+}

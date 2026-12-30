@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="login.css">
 <link rel="expect" href="#page-end" blocking="render"></head>
-<body>
+<body class="auth">
+<p class="auth-brand" dir="ltr">Yalla Français</p>
 <button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button>
 
 <section class="section"><div class="container">
@@ -68,7 +69,7 @@
     if(!email||!$('email').checkValidity())return say('اكتب إيميلك الأول وبعدين دوس "نسيت كلمة السر"','err');
     if(!location.protocol.startsWith('http'))return say('افتح الموقع من سيرفر، مش من الملف مباشرة','err');
     $('forgot').disabled=true;
-    const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    const sb=YF.client;
     const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:new URL('reset.html',location.href).href});
     $('forgot').disabled=false;
     if(error){console.error(error);return say('الإيميل ماتبعتش، جرّب تاني بعد شوية','err')}

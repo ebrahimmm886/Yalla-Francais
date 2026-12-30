@@ -24,8 +24,7 @@
   act.insertAdjacentHTML('beforeend',u?'<button class="btn" type="button" id="out">تسجيل الخروج</button>':'<a class="btn" href="login.html">سجّل دخول عشان تحفظ أختامك</a>');
   $('out')?.addEventListener('click',async()=>{
     await YF.signOut();
-    try{localStorage.removeItem('yf_btn')}catch(e){}
-    location.href='index.html';
+        location.href='index.html';
   });
 })();
 
@@ -34,7 +33,7 @@
   await YF.ready;
   const u=YF.user,photo=document.getElementById('photo');
   if(!u||!window.supabase)return;
-  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const sb=YF.client;
   const hint=document.createElement('p');
   hint.className='photo-hint';
 hint.textContent='';
@@ -101,13 +100,12 @@ hint.textContent='';
   document.getElementById('mrz').textContent=line('P<YFR'+who)+'\n'+line(id+'<YFR2027');
 })();
 
-
 // تغيير الاسم: دوس على الاسم
 (async()=>{
   await YF.ready;
   const u=YF.user,el=document.getElementById('name');
   if(!u||!window.supabase)return;
-  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const sb=YF.client;
   el.style.cursor='pointer';
   el.title='دوس عشان تغير اسمك';
   el.insertAdjacentText('beforeend',' ✎');

@@ -36,7 +36,7 @@
     const btn=e.target.querySelector('button');
     btn.disabled=true;
     await YF.ready;
-    sb=sb||window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    sb=sb||YF.client;
     if(!verified){
       const{error}=await sb.auth.verifyOtp({email:$('email').value.trim(),token:$('code').value.trim(),type:'recovery'});
       if(error){console.error(error);btn.disabled=false;return say('الكود غلط أو انتهى. اطلب كود جديد من صفحة الدخول.')}
