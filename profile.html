@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><script>try{if(!sessionStorage.getItem("seen"))location.replace("welcome.html")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حسابي | Yalla Français</title>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&family=Playwrite+FR+Moderne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="profile.css">
 <link rel="expect" href="#page-end" blocking="render">
@@ -11,31 +11,22 @@
 <body>
 <header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html">الدروس</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
 
-<section class="section"><div class="container">
-  <div class="passport">
-    <div class="id">
-      <p class="kind" dir="ltr"><span>RÉPUBLIQUE DU FRANÇAIS</span><b>Passeport</b></p>
-      <div class="holder">
-        <div class="photo" id="photo">؟</div>
-        <div class="fields">
-          <small dir="ltr">Nom / الاسم</small><h2 id="name">...</h2>
-          <small dir="ltr">Niveau / المستوى</small><p id="level" dir="ltr"></p>
-        </div>
-      </div>
-      <dl>
-        <div><dt>أيام متواصلة</dt><dd id="streak">0</dd></div>
-        <div><dt>الأختام</dt><dd id="count">0</dd></div>
-        <div><dt>اختبارات</dt><dd id="tests">0</dd></div>
-        <div><dt>أفضل نتيجة</dt><dd id="best">—</dd></div>
-      </dl>
-      <p class="mrz" id="mrz" dir="ltr" aria-hidden="true"></p>
-    </div>
-    <div class="visas">
-      <h3 dir="ltr">Visas · الأختام</h3>
-      <div class="stamps" id="stamps"></div>
-    </div>
+<section class="section"><div class="me" id="me">
+  <div class="me-photo" id="photo"><span id="initial">؟</span><div class="me-top" id="top"></div></div>
+  <div class="me-body">
+    <h1 id="name">...</h1>
+    <p id="email" dir="ltr"></p>
+    <div class="me-actions" id="actions"></div>
+    <p id="state" role="status"></p>
+    <dl class="me-stats">
+      <div><dd id="streak">0</dd><dt>أيام متواصلة</dt></div>
+      <div><dd id="count">0</dd><dt>دروس مكتملة</dt></div>
+      <div><dd id="best">—</dd><dt>أفضل نتيجة</dt></div>
+    </dl>
+    <div class="me-bio"><b id="level" dir="ltr"></b><p id="bio"></p><div class="meter"><i id="meter"></i></div><div class="fields"></div></div>
+    <div class="me-grid" id="stamps"></div>
+    <p class="me-out" id="out-box"></p>
   </div>
-  <div class="actions" id="actions"></div>
 </div></section>
 
 <footer></footer>

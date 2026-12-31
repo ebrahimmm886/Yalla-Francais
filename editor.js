@@ -203,9 +203,43 @@
     panel.replaceChildren(add,blocks,...extra);
   }
 
+  // صورة كارت الدرس (بتظهر في صفحة الحساب)
+  function coverButton(page){
+    const file=el('input',{type:'file',accept:'image/*',hidden:true});
+    const shrink=f=>new Promise((res,rej)=>{
+      const img=new Image(),url=URL.createObjectURL(f);
+      img.onload=()=>{
+        let side=Math.min(700,Math.max(img.width,img.height)),out='';
+        do{
+          const k=side/Math.max(img.width,img.height),c=document.createElement('canvas');
+          c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          out=c.toDataURL('image/jpeg',.75);side=Math.round(side*.85);
+        }while(out.length>150000);
+        URL.revokeObjectURL(url);res(out);
+      };
+      img.onerror=rej;img.src=url;
+    });
+    file.onchange=async()=>{
+      if(!file.files[0])return;
+      say('جاري رفع الصورة...');
+      try{
+        const{error}=await sb.from('lesson_covers').upsert({page,image:await shrink(file.files[0])});
+        if(error)throw error;
+        say('صورة الدرس اتحفظت.');
+      }catch(e){console.error(e);say('الصورة ماتحفظتش. اتأكد إنك شغّلت covers.sql.')}
+      file.value='';
+    };
+    const button=btn('صورة الدرس',()=>file.click(),true);
+    button.append(file);
+    file.onclick=e=>e.stopPropagation();
+    return button;
+  }
+
   function drawTools(){
     const l=custom.find(x=>'u-'+x.id===current);
     tools.replaceChildren(el('a',{className:'btn',href:YF.href(current),textContent:'معاينة الدرس'}));
+    tools.append(coverButton(current));
     if(!l)return;
     tools.append(btn(l.published?'إخفاء عن الطلاب':'نشر للطلاب',async()=>{
       if(!l.published&&!cards().some(c=>c.id_))return say('احفظ قسم واحد على الأقل قبل النشر.');
