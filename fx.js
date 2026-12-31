@@ -153,3 +153,12 @@
 if(window.YF&&YF.LESSONS[location.pathname.split('/').pop().replace('.html','')]){
   const s=document.createElement('script');s.src='content.js';document.body.appendChild(s);
 }
+
+// أيقونات الموقع اللي الأدمن بيعدّلها
+document.body.appendChild(Object.assign(document.createElement("script"),{src:"icons.js"}));
+
+// نصوص الموقع اللي المدرس بيعدّلها
+document.body.appendChild(Object.assign(document.createElement('script'),{src:'texts.js'}));
+
+// تصميم الموقع اللي المدرس بيختاره
+document.body.appendChild(Object.assign(document.createElement('script'),{src:'design.js'}));

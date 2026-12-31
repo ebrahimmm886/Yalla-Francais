@@ -328,3 +328,41 @@ html body .logo-icon{margin:0 0 0 10px}
 .video{width:100%;aspect-ratio:16/9;border:0;border-radius:20px}
 .quiz-q{margin-bottom:18px}
 .quiz-result{text-align:center;font-weight:700}
+.para{font-size:1.15rem;line-height:2}.para-ar{color:var(--muted);margin-bottom:10px}
+
+/* وضع تعديل النصوص للمدرسين */
+.text-toggle{position:fixed;right:18px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:95;box-shadow:0 8px 24px #5b4cf573}
+body.text-editing *:hover:not(.text-edit,.text-edit *,html,body,div,section,main,header,nav){outline:2px dashed #8f86ff;cursor:text}
+.text-box{margin:auto auto 12px;width:min(460px,92%);padding:24px;border-radius:28px;border:1px solid #8f86ff;background:var(--sheet);color:var(--ink);text-align:center}
+.text-box textarea{width:100%;margin-top:12px}
+.text-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.text-box details{margin-top:12px}
+.look-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.look-grid label{display:grid;gap:4px;font-size:.85rem}
+.look-grid input{width:100%;min-height:36px}
+.text-box{max-height:75svh;overflow:auto}
+.text-box::backdrop{background:#0004}
+.look-grid input[type=color]{height:44px;padding:4px 12px!important;cursor:pointer}
+
+/* مربع التعديل: من غير شريط تمرير، وزراير بعرضه زي زرار الدخول */
+.text-box{scrollbar-width:none}
+.text-box::-webkit-scrollbar{display:none}
+.text-actions .btn{flex:1 1 100%;padding-block:12px}
+.look-grid output{font-weight:700;color:var(--blue)}
+.look-scope{display:grid;gap:8px;margin-top:8px;text-align:start}
+.look-scope label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.look-scope input{width:20px;height:20px;flex:none}
+
+/* حركات يختارها المدرس */
+@keyframes yf-float{50%{transform:translateY(-10px)}}
+@keyframes yf-pulse{50%{transform:scale(1.05)}}
+@keyframes yf-glow{50%{filter:drop-shadow(0 0 14px #8f86ff)}}
+.look-grid select{width:100%;min-height:40px}
+
+/* السحب في وضع التعديل */
+html.yf-editing body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.yf-editing .text-box textarea{-webkit-user-select:text;user-select:text}
+.dragging{outline:3px solid #8f86ff!important;cursor:grabbing!important;transition:none!important}
+.text-undo{position:fixed;right:18px;bottom:calc(188px + env(safe-area-inset-bottom,0px));z-index:95}
+.drag-tip{position:fixed;top:8px;left:50%;translate:-50% 0;z-index:200;padding:4px 16px;border-radius:20px;background:#5b4cf5;color:#fff;font-weight:700}
+.text-undo[hidden],.drag-tip[hidden]{display:none}

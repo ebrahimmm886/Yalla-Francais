@@ -7,11 +7,8 @@
   const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
   const btn=(text,onclick,red)=>el('button',{type:'button',className:'btn'+(red?' red':''),textContent:text,onclick});
   const state=el('p',{className:'dash-state'});state.setAttribute('role','status');
-  const select=el('select',{className:'pick'}),list=el('div');
-  const panel=el('details',{className:'card'},el('summary',{textContent:'🎙️ تسجيل النطق'}),select,state,list);
-  dash.append(panel);
-
-  let saved={},active=null; // المسجّل الشغال دلوقتي
+  const list=el('div');
+  let page='',saved={},active=null; // المسجّل الشغال دلوقتي
 
   // كل الكلمات والجمل اللي ليها زرار نطق في الدرس
   async function texts(page){
@@ -27,7 +24,7 @@
       return edit?(edit.hidden?'':edit.fr):b.textContent;
     });
     all.push(...[...doc.querySelectorAll('[data-say]')].map(e=>e.dataset.say));
-    blocks.data.filter(b=>b.type==='words'||b.type==='talk').forEach(b=>all.push(...b.data.map(x=>x.fr)));
+    blocks.data.filter(b=>['words','talk','text'].includes(b.type)).forEach(b=>all.push(...b.data.map(x=>x.fr)));
     return[...new Map(all.filter(t=>t&&sayKey(t)).map(t=>[sayKey(t),t])).values()];
   }
 
@@ -98,29 +95,18 @@
   }
 
   async function load(){
-    if(active)active.stop();
-    const page=select.value;
+    const wanted=page;
     state.textContent='لحظة...';list.replaceChildren();
     try{
-      const[found,stored]=await Promise.all([texts(page),sb.from('recordings').select('text,path')]);
+      const[found,stored]=await Promise.all([texts(wanted),sb.from('recordings').select('text,path')]);
       if(stored.error)throw stored.error;
-      if(page!==select.value)return;
+      if(wanted!==page)return;
       saved=Object.fromEntries(stored.data.map(r=>[r.text,r.path]));
       list.replaceChildren(...found.map(row));
       state.textContent=found.length?found.filter(t=>saved[sayKey(t)]).length+' متسجلين من '+found.length:'مفيش كلمات في الدرس ده لسه.';
     }catch(e){console.error(e);state.textContent='البيانات ماتحمّلتش. اتأكد إنك شغّلت audio.sql.'}
   }
 
-  // القايمة بتتحدّث كل ما تفتح القسم
-  panel.ontoggle=async()=>{
-    if(!panel.open){if(active)active.stop();return}
-    const chosen=select.value,{data}=await sb.from('lessons').select('id,title').order('id');
-    select.replaceChildren(
-      ...Object.entries(YF.LESSONS).filter(([id])=>!id.startsWith('u-')).map(([id,name])=>el('option',{value:id,textContent:name})),
-      ...(data||[]).map(l=>el('option',{value:'u-'+l.id,textContent:l.title}))
-    );
-    if(chosen)select.value=chosen;
-    load();
-  };
-  select.onchange=load;
+  YF.stopRecording=()=>active?.stop();
+  YF.recorder=id=>{page=id;load();return el('div',{},state,list)};
 })();

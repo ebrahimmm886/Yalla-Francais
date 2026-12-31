@@ -43,7 +43,8 @@
   });
   const TYPES={
     words:{name:'كلمات',add:'+ كلمة',row:(x={})=>pair(['fr','ar'],[input(x.fr,'بالفرنسي',true),input(x.ar,'بالعربي')])},
-    talk:{name:'محادثة',add:'+ جملة',row:(x={})=>pair(['fr','ar','who'],[area(x.fr,'الجملة بالفرنسي',true),area(x.ar,'الجملة بالعربي'),input(x.who,'المتكلم (اختياري)')])},
+    talk:{name:'جمل ومحادثة',add:'+ جملة',row:(x={})=>pair(['fr','ar','who'],[area(x.fr,'الجملة بالفرنسي',true),area(x.ar,'الجملة بالعربي'),input(x.who,'المتكلم (اختياري)')])},
+    text:{name:'فقرة',add:'+ فقرة',row:(x={})=>pair(['fr','ar'],[area(x.fr,'الفقرة بالفرنسي',true),area(x.ar,'ترجمتها بالعربي')])},
     video:{name:'فيديو'},
     quiz:{name:'اختبار',add:'+ سؤال',row:question}
   };
@@ -62,7 +63,7 @@
     const title=input(b.title,'عنوان القسم');title.className='block-title';
     const rows=el('div');
     const card=el('div',{className:'card block'},el('small',{textContent:'قسم '+type.name}),title,rows);
-    card.id_=b.id;card.dirty=!b.id;
+    card.id_=b.id;card.type_=b.type;card.dirty=!b.id;
     card.oninput=()=>card.dirty=true;
     let url;
     if(b.type==='video'){
@@ -95,7 +96,7 @@
       say('اتحفظ قسم «'+row.title+'».');
     },true);
     const move=step=>async()=>{
-      const other=cards()[cards().indexOf(card)+step];
+      const same=cards().filter(c=>c.type_===b.type),other=same[same.indexOf(card)+step];
       if(!other)return;
       step<0?other.before(card):other.after(card);
       await saveOrder();
@@ -133,22 +134,72 @@
     return row;
   }
 
-  /* ---------- اختيار الدرس ---------- */
-  const select=el('select',{className:'pick'});
-  const tools=el('div',{className:'block-actions'}),adder=el('div',{className:'block-actions'});
-  const basic=el('details',{className:'card'}),basicList=el('div');
-  basic.append(el('summary',{textContent:'تعديل كلمات الدرس الأساسية'}),basicList);
-  let custom=[],current='';
+  /* ---------- التنقل: البداية ← الدروس ← الدرس ← القسم ---------- */
+  const tile=(icon,name,note,onclick,cls='tile')=>el('button',{type:'button',className:cls,onclick},
+    el('span',{className:'ico',textContent:icon}),el('b',{textContent:name}),el('small',{textContent:note}));
+  const crumbs=el('nav',{className:'crumbs'}),stage=el('div',{className:'stage-ed'});
+  const tools=el('div',{className:'block-actions'}),basicList=el('div'),tabs=el('div',{className:'tabs-ed'}),panel=el('div',{className:'pane'});
+  const TABS=[['talk','💬','جمل'],['words','🔤','كلمات'],['text','📝','فقرة'],['video','🎬','فيديو'],['quiz','❓','اختبار'],['audio','🎙️','الصوت']];
+  let lessons=[],custom=[],current='',tab='';
 
-  async function fill(chosen){
+  const dirty=()=>cards().some(c=>c.dirty);
+  const leave=()=>!dirty()||confirm('فيه قسم ماتحفظش. تسيبه؟');
+  function go(...trail){ // مسار الرجوع
+    say('');
+    crumbs.replaceChildren(...trail.map(([name,fn],i)=>{
+      const b=btn(name,()=>{if(leave()){YF.stopRecording?.();fn()}});
+      b.disabled=i===trail.length-1;
+      return b;
+    }));
+  }
+
+  async function fetchLessons(){
     const{data,error}=await sb.from('lessons').select('*').order('id');
     if(error)console.error(error);
     custom=data||[];
-    select.replaceChildren(
-      ...Object.entries(YF.LESSONS).filter(([id])=>!id.startsWith('u-')).map(([id,name])=>el('option',{value:id,textContent:name})),
-      ...custom.map(l=>el('option',{value:'u-'+l.id,textContent:l.title+(l.published?'':' (مسودة)')}))
-    );
-    if(chosen)select.value=chosen;
+    lessons=[
+      ...Object.entries(YF.LESSONS).filter(([id])=>!id.startsWith('u-')).map(([id,name])=>({id,name,note:'درس أساسي'})),
+      ...custom.map(l=>({id:'u-'+l.id,name:l.title,note:l.published?'منشور':'مسودة'}))
+    ];
+  }
+
+  function home(){
+    blocks.replaceChildren();tools.replaceChildren();
+    go(['المحتوى',home]);
+    stage.replaceChildren(el('div',{className:'choices-ed'},
+      tile('➕','درس جديد','اعمل درس من الصفر',create),
+      tile('✏️','تعديل درس','كلمات وجمل وفيديو وصوت',pick)));
+  }
+
+  function create(){
+    go(['المحتوى',home],['درس جديد',create]);
+    stage.replaceChildren(form);
+    title.focus();
+  }
+
+  async function pick(){
+    blocks.replaceChildren();tools.replaceChildren();
+    go(['المحتوى',home],['الدروس',pick]);
+    await fetchLessons();
+    stage.replaceChildren(el('div',{className:'books-ed'},...lessons.map((l,i)=>tile('📘',l.name,l.note,()=>open(l),'book-ed k'+i%4))));
+  }
+
+  function show(key){
+    YF.stopRecording?.();
+    tab=key;say('');
+    [...tabs.children].forEach(t=>t.classList.toggle('on',t.dataset.k===key));
+    cards().forEach(c=>c.hidden=c.type_!==key);
+    if(key==='audio'){panel.replaceChildren(YF.recorder(current));return}
+    const add=btn('+ قسم '+TYPES[key].name,()=>{
+      const card=block(current,{type:key});
+      blocks.append(card);
+      card.querySelector('.block-title').focus();
+      panel.querySelector('.empty')?.remove();
+    },true);
+    const extra=[];
+    if(key==='words'&&basicList.children.length)extra.push(el('h3',{textContent:'كلمات وجمل الدرس الأساسية'}),basicList);
+    else if(!cards().some(c=>c.type_===key))extra.push(el('p',{className:'dash-state empty',textContent:'القسم ده لسه فاضي.'}));
+    panel.replaceChildren(add,blocks,...extra);
   }
 
   function drawTools(){
@@ -160,7 +211,6 @@
       const{error}=await sb.from('lessons').update({published:!l.published}).eq('id',l.id);
       if(failed(error))return;
       l.published=!l.published;
-      select.selectedOptions[0].textContent=l.title+(l.published?'':' (مسودة)');
       drawTools();
       say(l.published?'الدرس اتنشر.':'الدرس بقى مسودة.');
     },true),btn('حذف الدرس',async()=>{
@@ -171,17 +221,17 @@
       }
       const{error}=await sb.from('lessons').delete().eq('id',l.id);
       if(failed(error,'ماتحذفش، جرّب تاني.'))return;
-      await fill();load();
+      pick();
     }));
   }
 
-  async function load(){
-    const page=current=select.value;
-    say('');blocks.replaceChildren();tools.replaceChildren();
-    const isCustom=page.startsWith('u-');
-    basic.hidden=isCustom;basic.open=false;
+  async function open(lesson){
+    const page=current=lesson.id;
+    blocks.replaceChildren();tools.replaceChildren();panel.replaceChildren();
+    go(['المحتوى',home],['الدروس',pick],[lesson.name,()=>open(lesson)]);
+    stage.replaceChildren(tools,tabs,panel);
     const[html,items,saved]=await Promise.all([
-      isCustom?'':fetch(page+'.html').then(r=>r.text()),
+      page.startsWith('u-')?'':fetch(page+'.html').then(r=>r.text()),
       sb.from('lesson_items').select('*').eq('page',page),
       sb.from('lesson_blocks').select('*').eq('page',page).order('position').order('id')
     ]);
@@ -193,43 +243,32 @@
       return original(page,items.data.find(x=>x.orig===orig)||{orig,fr:orig,ar:r.querySelector('span').textContent});
     }));
     drawTools();
+    show('words');
   }
-  select.onchange=()=>{
-    if(cards().some(c=>c.dirty)&&!confirm('فيه قسم ماتحفظش. تسيبه؟')){select.value=current;return}
-    load();
-  };
 
-  Object.entries(TYPES).forEach(([type,t])=>adder.append(btn('+ '+t.name,()=>{
-    const card=block(current,{type});
-    blocks.append(card);
-    card.scrollIntoView({behavior:'smooth',block:'center'});
-    card.querySelector('.block-title').focus({preventScroll:true});
-  },true)));
+  TABS.forEach(([key,icon,name])=>{
+    const t=tile(icon,name,'',()=>show(key));
+    t.dataset.k=key;
+    tabs.append(t);
+  });
 
   /* ---------- درس جديد ---------- */
   const title=input('','اسم الدرس بالفرنسي',true),titleAr=input('','اسم الدرس بالعربي');
   title.maxLength=titleAr.maxLength=60;title.required=titleAr.required=true;
   const grade=el('select',{},el('option',{value:'1',textContent:'أولى ثانوي'}),el('option',{value:'2',textContent:'تانية ثانوي'}));
-  const form=el('form',{className:'card lesson-form',hidden:true},title,titleAr,grade,el('button',{type:'submit',className:'btn red',textContent:'إنشاء الدرس'}));
+  const form=el('form',{className:'card lesson-form'},title,titleAr,grade,el('button',{type:'submit',className:'btn red',textContent:'إنشاء الدرس'}));
   form.onsubmit=async e=>{
     e.preventDefault();
     const data={title:title.value.trim(),title_ar:titleAr.value.trim(),grade:+grade.value};
     if(!data.title||!data.title_ar)return;
     const{data:made,error}=await sb.from('lessons').insert(data).select('id').single();
     if(failed(error))return;
-    form.reset();form.hidden=true;
-    await fill('u-'+made.id);
-    await load();
+    form.reset();
+    await fetchLessons();
+    await open(lessons.find(l=>l.id==='u-'+made.id));
     say('الدرس اتعمل. ضيف أول قسم.');
   };
 
-  dash.append(
-    el('h2',{textContent:'المحتوى التعليمي'}),
-    btn('+ درس جديد',()=>{form.hidden=!form.hidden;if(!form.hidden)title.focus()},true),form,
-    el('h3',{textContent:'1. اختار الدرس'}),select,tools,
-    el('h3',{textContent:'2. أقسام الدرس'}),blocks,
-    el('h3',{textContent:'3. ضيف قسم جديد'}),adder,state,basic
-  );
-  await fill();
-  load();
+  dash.append(el('h2',{textContent:'المحتوى التعليمي'}),crumbs,stage,state);
+  home();
 })();

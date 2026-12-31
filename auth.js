@@ -139,6 +139,7 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
   async function signOut(){
     clearTimeout(timer);await push();
     if(sb)await sb.auth.signOut();
+    try{localStorage.removeItem('yf_teacher')}catch(e){}
     user=null;P=empty();
     try{localStorage.removeItem(KEY);localStorage.removeItem(CACHE)}catch(e){}
   }
@@ -263,13 +264,30 @@ YF.ready.then(()=>{
   }));
 });
 
-// زرار الداشبورد للمدرسين بس
-YF.ready.then(async()=>{
-  const links=document.getElementById('links');
-  if(!links||!YF.user||!(await YF.client.rpc('is_teacher')).data)return;
-  const a=document.createElement('a');
-  a.href='dashboard.html';
-  a.textContent='تحكم';
-  if(location.pathname.endsWith('dashboard.html'))a.className='active';
-  links.appendChild(a);
-});
+// زرار الداشبورد للمدرسين بس: يظهر فورًا من آخر مرة، وبعدين يتأكد من السيرفر
+(()=>{
+  const links=document.getElementById('links'),KEY='yf_teacher';
+  if(!links)return;
+  let link=null;
+  const show=on=>{
+    if(on&&!link){
+      link=document.createElement('a');
+      link.href='dashboard.html';
+      link.textContent='تحكم';
+      if(location.pathname.endsWith('dashboard.html'))link.className='active';
+      links.appendChild(link);
+    }
+    if(!on&&link){link.remove();link=null}
+  };
+  try{show(localStorage.getItem(KEY)==='1')}catch(e){}
+  YF.ready.then(async()=>{
+    let is=false;
+    if(YF.user){
+      const{data,error}=await YF.client.rpc('is_teacher');
+      if(error)return; // مشكلة نت: سيب الزرار زي ما هو
+      is=!!data;
+    }else if(!YF.client)return;
+    show(is);
+    try{is?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(e){}
+  });
+})();

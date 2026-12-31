@@ -38,6 +38,12 @@
         row.append(bubble,speaker(x.fr));card.append(row);
       });
     },
+    text(card,data){
+      data.forEach(x=>{
+        const fr=el('p','para',x.fr);fr.dir='ltr';
+        card.append(fr,el('p','para-ar',x.ar),speaker(x.fr));
+      });
+    },
     video(card,data){
       const src=YF.embed(data.url);
       if(!src)return;
