@@ -356,3 +356,10 @@ html:root body #google{
 }
 html:root .btn .ic{color:#fff}
 html:root .btn:disabled{opacity:.45;cursor:default}
+.me-photo {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 100svh;
+    max-height: none;
+}

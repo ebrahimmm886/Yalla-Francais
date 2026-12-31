@@ -1,0 +1,174 @@
+
+/* =====================================
+   YALLA FRANCAIS - MOTION SYSTEM
+   ===================================== */
+
+:root {
+  --motion-fast: 180ms;
+  --motion-normal: 320ms;
+  --motion-slow: 500ms;
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Page Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: pageExit 220ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: pageEnter 400ms var(--motion-ease) both;
+}
+
+@keyframes pageExit {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Buttons */
+button,
+.btn,
+.button {
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-normal) ease,
+    background-color var(--motion-normal) ease,
+    color var(--motion-normal) ease;
+}
+
+button:hover,
+.btn:hover,
+.button:hover {
+  transform: translateY(-2px);
+}
+
+button:active,
+.btn:active,
+.button:active {
+  transform: scale(.96);
+}
+
+/* Interactive Cards */
+[data-motion="card"] {
+  transition:
+    transform 300ms var(--motion-ease),
+    box-shadow 300ms ease;
+}
+
+[data-motion="card"]:hover {
+  transform: translateY(-5px);
+}
+
+/* Scroll Reveal */
+[data-motion="reveal"] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms var(--motion-ease);
+}
+
+[data-motion="reveal"].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image Loading */
+img[data-motion="image"] {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+img[data-motion="image"].image-loaded {
+  opacity: 1;
+}
+
+/* Ripple Effect */
+[data-ripple] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .35);
+  transform: scale(0);
+  animation: rippleAnimation 550ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleAnimation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Toast Notifications */
+.motion-toast-container {
+  position: fixed;
+  z-index: 99999;
+  bottom: 24px;
+  right: 24px;
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.motion-toast {
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #202936;
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: .3s var(--motion-ease);
+  font-size: 14px;
+}
+
+.motion-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  [data-motion="reveal"] {
+    opacity: 1;
+    transform: none;
+  }
+}

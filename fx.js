@@ -157,3 +157,151 @@ if(window.YF&&(YF.LESSONS[contentPage]||['grammar','phonetics'].includes(content
 
 // أيقونات الموقع اللي الأدمن بيعدّلها
 document.body.appendChild(Object.assign(document.createElement("script"),{src:"icons.js"}));
+
+
+// ======================================
+// YALLA FRANÇAIS - MICRO INTERACTIONS
+// ======================================
+
+(function () {
+  const style = document.createElement('style');
+
+  style.textContent = `
+    /* Toast Notification */
+    .yf-toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      z-index: 99999;
+      transform: translate(-50%, 20px);
+      background: #17172b;
+      color: #fff;
+      border: 1px solid #6d5cff;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-family: 'Readex Pro', sans-serif;
+      font-size: 14px;
+      box-shadow: 0 8px 30px #0005;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .yf-toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    /* Ripple Effect */
+    .yf-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff55;
+      transform: scale(0);
+      animation: yf-ripple .55s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes yf-ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Button press */
+    .btn, button, .chip, .tab, .opt {
+      transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+    }
+
+    .btn:active,
+    button:active,
+    .chip:active,
+    .tab:active,
+    .opt:active {
+      transform: scale(.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .yf-toast,
+      .yf-ripple,
+      .btn,
+      button,
+      .chip,
+      .tab,
+      .opt {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  // إنشاء الإشعار
+  const toast = document.createElement('div');
+  toast.className = 'yf-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+
+  let toastTimer;
+
+  // دالة يمكن استدعاؤها من أي ملف JS
+  window.showMotionToast = function (message, duration = 3000) {
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, duration);
+  };
+
+  // تأثير الضغط على الأزرار
+  document.addEventListener('pointerdown', function (event) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const target = event.target.closest(
+      '.btn, button, .chip, .tab, .opt'
+    );
+
+    if (!target || target.disabled) return;
+
+    const rect = target.getBoundingClientRect();
+
+    if (getComputedStyle(target).position === 'static') {
+      target.style.position = 'relative';
+    }
+
+    target.style.overflow = 'hidden';
+
+    const ripple = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+
+    ripple.className = 'yf-ripple';
+    ripple.style.width = size + 'px';
+    ripple.style.height = size + 'px';
+
+    ripple.style.left =
+      (event.clientX - rect.left - size / 2) + 'px';
+
+    ripple.style.top =
+      (event.clientY - rect.top - size / 2) + 'px';
+
+    target.appendChild(ripple);
+
+    ripple.addEventListener('animationend', () => {
+      ripple.remove();
+    });
+  });
+
+})();
+
