@@ -119,7 +119,7 @@ hint.textContent='';
         err=box.querySelector('.err'),save=box.querySelector('[type=submit]');
 
   el.addEventListener('click',()=>{
-    input.value=el.textContent.replace(' ✎','');
+    input.value=el.textContent.replace(' ✎','').trim();
     err.textContent='';
     box.showModal();
     input.select();

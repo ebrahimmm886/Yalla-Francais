@@ -153,16 +153,17 @@
     }));
   }
 
-  async function fetchLessons(){
+   async function fetchLessons(){
     const{data,error}=await sb.from('lessons').select('*').order('id');
     if(error)console.error(error);
     custom=data||[];
     lessons=[
+      {id:'grammar',name:'القواعد',note:'صفحة القواعد'},
+      {id:'phonetics',name:'الصوتيات',note:'صفحة الصوتيات'},
       ...Object.entries(YF.LESSONS).filter(([id])=>!id.startsWith('u-')).map(([id,name])=>({id,name,note:'درس أساسي'})),
       ...custom.map(l=>({id:'u-'+l.id,name:l.title,note:l.published?'منشور':'مسودة'}))
     ];
   }
-
   function home(){
     blocks.replaceChildren();tools.replaceChildren();
     go(['المحتوى',home]);
