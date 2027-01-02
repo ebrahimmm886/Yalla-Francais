@@ -11,23 +11,20 @@
 <body>
 <header><div class="container nav"><a class="logo" href="index.html" dir="ltr">Yalla Français</a><nav class="links" id="links"><a href="index.html">الرئيسية</a><a href="lessons.html">الدروس</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
 
-<section class="section"><div class="me" id="me">
-  <div class="me-photo" id="photo"><span id="initial">؟</span><div class="me-top" id="top"></div></div>
-  <div class="me-body">
-    <h1 id="name">...</h1>
-    <p id="email" dir="ltr"></p>
-    <div class="me-actions" id="actions"></div>
-    <p id="state" role="status"></p>
-    <dl class="me-stats">
-      <div><dd id="streak">0</dd><dt>أيام متواصلة</dt></div>
-      <div><dd id="count">0</dd><dt>دروس مكتملة</dt></div>
-      <div><dd id="best">—</dd><dt>أفضل نتيجة</dt></div>
-    </dl>
-    <div class="me-bio"><b id="level" dir="ltr"></b><p id="bio"></p><div class="meter"><i id="meter"></i></div><div class="fields"></div></div>
-    <div class="me-grid" id="stamps"></div>
-    <p class="me-out" id="out-box"></p>
+<button type="button" id="avatar" aria-label="تغيير الصورة" disabled><span id="initial">؟</span></button>
+<main class="acc">
+  <div class="who"><h1 id="name">...</h1><p id="email" dir="ltr"></p><p id="state" role="status"></p></div>
+  <div id="settings" hidden>
+    <h2>بيانات الحساب</h2>
+    <div class="group"><button type="button" id="edit-photo">تغيير الصورة</button><button type="button" id="edit-name">تغيير الاسم</button><button type="button" id="edit-email">تغيير الإيميل</button><button type="button" id="edit-pass">تغيير كلمة السر</button><div class="fields"></div></div>
+    <h2>ربط الحسابات</h2>
+    <div class="group"><button type="button" data-link="google">Google <small></small></button></div>
+    <button type="button" id="logout">تسجيل الخروج</button>
   </div>
-</div></section>
+  <a class="btn" id="login" href="login.html" hidden>سجّل دخول</a>
+  <dialog id="box"><form><h3></h3><input required><p class="err" role="status"></p><div><button class="btn" type="submit">حفظ</button><button class="btn" type="button" id="cancel">إلغاء</button></div></form></dialog>
+  <input type="file" id="file" accept="image/*" hidden>
+</main>
 
 <footer></footer>
 <script src="script.js"></script>

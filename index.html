@@ -5,6 +5,7 @@
 <title>Yalla Français | الصفحة الرئيسية</title>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dash.css">
 <link rel="expect" href="#page-end" blocking="render"><link rel="stylesheet" href="comments.css">
 </head>
 <body>
@@ -14,22 +15,37 @@
 </div><nav class="links" id="links"><a href="index.html" class="active">الرئيسية</a><a href="lessons.html">الدروس</a><a href="contact.html">تواصل</a></nav><button class="icon-btn" id="theme" aria-label="تغيير المظهر">🌓</button></div></header>
 
 <div class="container">
-<section class="hero2"><h1><span>Yalla</span><br>Français</h1><p>منصة تفاعلية لتعلم اللغة الفرنسية .</p><a class="btn red" id="next" href="salutations.html">ابدأ أول درس</a> <a class="btn" href="quiz.html">حل اختبار</a></section>
-<div class="stage"><div class="panel"><h3>وصلت لفين </h3><div class="stat-row"><div><b id="st">0</b>أيام متواصلة</div><div><b id="ls">0 / 8</b>دروس مكتملة</div><div><b id="ts">0</b>امتحانات</div></div><div class="meter"><i id="mt"></i></div></div></div>
 <div class="marquee" aria-hidden="true"><div><span>Bonjour</span><span>Merci</span><span>La famille</span><span>Au revoir</span><span>Enchanté</span><span>À demain</span><span>S’il vous plaît</span><span>Bonne nuit</span></div><div><span>Bonjour</span><span>Merci</span><span>La famille</span><span>Au revoir</span><span>Enchanté</span><span>À demain</span><span>S’il vous plaît</span><span>Bonne nuit</span></div></div>
-<div id="reviews"></div>
-<h2 class="title">دروس جديدة</h2><div class="path"><i></i></div>
+<section class="dash">
+<div class="hi"><h1 id="hello">أهلًا بيك</h1><span><b id="st">0</b> أيام متواصلة</span></div>
+<div class="resume"><div class="ring" id="ring"><b id="pc">0%</b></div><div><small>خطوتك الجاية</small><h3 id="nt" dir="auto">Se présenter</h3><a class="btn" id="next" href="salutations.html">ابدأ الدرس</a></div></div>
+<div class="mini"><div><b id="ls">0 / 8</b>دروس</div><div><b id="ts">0</b>امتحانات</div><div><b id="av">–</b>متوسطك</div></div>
+<div class="quick"><a class="btn" href="quiz.html">حل اختبار</a><a class="btn" href="vocab.html">فلاش كاردز</a></div>
+<h2>دروس جديدة</h2><div class="fresh" id="new"></div>
+</section>
 <h2 class="title">منصة متكاملة الاركان </h2><div class="bento">
 <a class="card lit" href="vocab.html"><h3>فلاش كاردز</h3><p>اقلب الكارت واعرف المعنى.</p></a>
 <a class="card wide2" href="temps.html"><h3>ساعة تفاعلية</h3><p>حرّك العقارب واسمع الوقت .</p></a>
 <a class="card wide2" href="quiz.html"><h3>أسئلة  </h3><p>اختبر نفسك يا بطل</p></a>
 <a class="card" href="profile.html"><h3>حسابك</h3><p>تابع دروسك ونتايجك.</p></a></div>
+<div id="reviews"></div>
 </div>
 <footer></footer>
 <script src="script.js"></script>
 <script src="auth.js"></script>
-<script>YF.ready.then(()=>{const P=YF.progress.lessons,ids=Object.keys(YF.LESSONS),k=ids.find(i=>!P.includes(i));if(P.length&&k){const a=document.getElementById("next");a.href=YF.href(k);a.textContent="كمّل: "+YF.LESSONS[k]}})</script>
-<script>YF.ready.then(()=>{const P=YF.progress,n=Object.keys(YF.LESSONS),d=n.filter(i=>P.lessons.includes(i)).length,$=i=>document.getElementById(i);$("st").textContent=YF.liveStreak();$("ls").textContent=d+" / "+n.length;$("ts").textContent=P.scores.length;$("mt").style.width=d/n.length*100+"%"})</script>
+<script>YF.ready.then(()=>{
+  const P=YF.progress,ids=Object.keys(YF.LESSONS),$=i=>document.getElementById(i);
+  const done=ids.filter(i=>P.lessons.includes(i)).length,k=ids.find(i=>!P.lessons.includes(i)),pc=Math.round(done/ids.length*100);
+  const m=(YF.user&&YF.user.user_metadata)||{},name=(m.name||m.full_name||'').split(' ')[0];
+  if(name)$('hello').textContent='أهلًا يا '+name;
+  $('st').textContent=YF.liveStreak();$('ls').textContent=done+' / '+ids.length;$('ts').textContent=P.scores.length;
+  const got=P.scores.reduce((n,x)=>n+x.s,0),all=P.scores.reduce((n,x)=>n+x.t,0);
+  if(all)$('av').textContent=Math.round(got/all*100)+'%';
+  $('pc').textContent=pc+'%';$('ring').style.setProperty('--p',pc+'%');
+  if(k){$('next').href=YF.href(k);$('nt').textContent=YF.LESSONS[k];if(done)$('next').textContent='كمّل'}
+  else{$('next').href='quiz.html';$('nt').textContent='خلّصت كل الدروس!';$('next').textContent='اختبر نفسك'}
+})</script>
+<script src="dash.js"></script>
 <script src="fx.js"></script>
 <script src="comments.js"></script>
 <div id="page-end"></div></body></html>

@@ -1,51 +1,22 @@
-body .section{padding:0}
-body:has(#me){padding-bottom:0}
-.me{--pic:linear-gradient(160deg,#6d5cff,#2a1f7a 55%,#d92f3c);position:relative;isolation:isolate;overflow:hidden;width:100%;margin-top:-90px;color:var(--ink);background:var(--paper)}
-/* صورة واحدة فقط؛ طبقة البلور تلتقط الصورة الموجودة خلفها بدل تكرارها */
-.me-photo{position:relative;width:100%;height:100vh;height:100svh;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate}
-.me-photo::before{content:"";position:absolute;inset:0;background:var(--pic) center 25%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.me-photo::after{content:"";position:absolute;inset:35% 0 0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background:linear-gradient(transparent,var(--paper));-webkit-mask-image:linear-gradient(transparent 38%,#000 72%);mask-image:linear-gradient(transparent 38%,#000 72%)}
-.me-photo span{position:relative;font-size:8rem;font-weight:700}
-.me-top{position:absolute;top:104px;left:5%;right:5%;display:flex;justify-content:space-between}
-.me-body{position:relative;width:min(560px,100%);margin:-230px auto 0;padding:0 20px 120px;text-align:center}
-.me h1{font-size:2.2rem;line-height:1.5;overflow-wrap:anywhere;text-shadow:0 2px 14px #000a}
-#email{color:var(--muted);font-size:.95rem;margin-bottom:18px;overflow-wrap:anywhere}
-.me-actions{display:flex;gap:10px;align-items:center}
-.me-main{flex:1;padding:14px;border-radius:40px;font-weight:700;background:var(--sheet);color:var(--ink)}
-.me-round{flex:none;width:54px;height:54px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--ink);background:var(--glass);border:1px solid var(--edge)}
-.me-round svg{width:22px;height:22px}
-#state:not(:empty){margin-top:10px}
-.me-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 18px}
-.me-stats dd{font-size:1.7rem;font-weight:700}
-.me-stats dt,.fields small{font-size:.82rem;color:var(--muted)}
-.me-bio{text-align:right;padding:16px 18px;border-radius:22px;background:var(--glass);border:1px solid var(--edge)}
-.me-bio b{display:block;text-align:right;color:var(--blue)}
-.me-bio .meter{margin:10px 0 0;height:8px}
-.fields{display:flex;gap:8px;align-items:center}
-.fields:not(:empty){margin-top:10px}
-.me-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.me-card{position:relative;aspect-ratio:1.1;border-radius:22px;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;font-size:1.05rem;color:#fff;text-shadow:0 1px 6px #000c;background:linear-gradient(150deg,#6d5cff,#1d1650);transition:translate .25s}
-.me-card.k1{background:linear-gradient(150deg,#d9475c,#3b1030)}
-.me-card.k2{background:linear-gradient(150deg,#1f9d63,#0c2e2a)}
-.me-card.k3{background:linear-gradient(150deg,#c78a12,#3a2206)}
-.me-card.pic{background:linear-gradient(transparent 40%,#000c),var(--img) center/cover;text-shadow:0 1px 6px #000}
-.me-card:hover{translate:0 -4px}
-.me-card small{position:absolute;top:12px;right:12px;padding:2px 12px;border-radius:20px;background:#ffffff2e;font-size:.8rem}
-.me-card.ok small{background:#fff;color:#157347;font-weight:700}
-.me-out{margin-top:20px}
-html body .me .me-out .btn{background:var(--glass);color:var(--ink);border-color:var(--edge);box-shadow:none}
-@media(max-width:760px){.me{margin-top:-114px}.me-top{top:128px}.me-body{margin-top:-200px}}
-.name-box{margin:auto;padding:0;width:min(400px,90%);border-radius:28px;border:1px solid #8f86ff88;background:var(--sheet);color:var(--ink)}
-.name-box::backdrop{background:#05050cbb;backdrop-filter:blur(8px)}
-.name-box form{padding:28px;text-align:center}
-.name-box .err{color:var(--red);font-size:.85rem}
-.name-box form>div{display:flex;gap:10px;justify-content:center}
-@media(max-width:760px){.name-box{width:90%}.name-box form{padding:18px}}
-/* صفحة الحساب: الفوتر يكون في نهاية المحتوى ولا يغطي زر تسجيل الخروج */
-html:root body:has(#me) footer{
-  position:static;
-  inset:auto;
-  z-index:auto;
-  margin:0;
-  padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
-}
+/* صفحة الحساب: إعدادات بس */
+.acc{width:min(520px,92%);margin:0 auto 40px}
+/* الصورة بعرض الشاشة وبتدوب في الخلفية */
+body:has(#avatar)::before,body:has(#avatar)::after{display:none}
+#avatar{--pic:linear-gradient(160deg,#6d5cff,#2a1f7a 55%,#d92f3c);position:relative;flex:none;display:grid;place-items:center;width:100%;aspect-ratio:var(--ratio,.8);min-height:360px;max-height:85vh;max-height:85svh;margin-top:-90px;padding:0;border:0;overflow:hidden;isolation:isolate;background:none;color:#fff;font-family:inherit;font-size:8rem;font-weight:700;cursor:pointer}
+#avatar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pic) center top/cover no-repeat;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+#avatar::after{content:"";position:absolute;inset:35% 0 0;pointer-events:none;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background:linear-gradient(transparent,var(--paper));-webkit-mask-image:linear-gradient(transparent 38%,#000 72%);mask-image:linear-gradient(transparent 38%,#000 72%)}
+.acc{position:relative;margin-top:-140px}
+.who{text-align:center}.who h1{font-size:2.2rem;overflow-wrap:anywhere;text-shadow:0 2px 14px #000a}html.day .who h1{text-shadow:0 1px 10px #fff}
+.who p,.acc h2,.group small{color:var(--muted);font-size:.85rem}
+@media(max-width:760px){#avatar{margin-top:-114px}}
+.acc h2{margin:22px 8px 6px}
+.group{background:var(--sheet);border:1px solid #8f86ff44;border-radius:22px;overflow:hidden;margin-top:6px}
+.group>button,.fields{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:15px 18px;border:0;border-bottom:1px solid #8f86ff22;background:none;color:var(--ink);font:inherit;text-align:right}
+.group>button{cursor:pointer}.group>button:active{background:#8f86ff22}.group>button:disabled{cursor:default}
+.group>:last-child{border-bottom:0}.fields:empty{display:none}
+#logout{display:block;width:100%;margin-top:32px;padding:15px;border:1px solid var(--red);border-radius:40px;background:var(--sheet);color:var(--red);font:inherit;font-weight:700;cursor:pointer}
+#login{display:block;width:max-content;margin:24px auto}#login[hidden]{display:none}
+#box{margin:auto;width:min(400px,90%);padding:24px;border-radius:28px;border:1px solid #8f86ff88;background:var(--sheet);color:var(--ink);text-align:center}
+#box::backdrop{background:#05050cbb}
+#box input{width:100%;margin-top:12px}#box .err{color:var(--red);font-size:.85rem;margin:8px 0}
+#box form>div{display:flex;gap:10px;justify-content:center}

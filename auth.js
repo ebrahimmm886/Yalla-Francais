@@ -71,12 +71,13 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
   }
   // كارت الدرس في خريطة الرئيسية وفي صفحة الدروس
   function drawLessons(list){
-    const path=document.querySelector('.path'),books=document.querySelector('.books[data-view="#grade"]');
+    const fresh=document.getElementById('new'),books=document.querySelector('.books[data-view="#grade"]');
     list.forEach((l,i)=>{
-      [path,books].filter(Boolean).forEach(box=>{
+      // الرئيسية بتعرض دروس المدرس الجديدة بس، والأحدث الأول
+      [l.id.startsWith('u-')&&fresh,books].filter(Boolean).forEach(box=>{
         const a=document.createElement('a'),h=document.createElement('h3'),p=document.createElement('p');
         a.href=href(l.id);h.dir='ltr';h.textContent=l.title;p.textContent=l.title_ar;
-        if(box===path){a.className='card';a.append(h,p)}
+        if(box===fresh){a.className='card';a.append(h,p);box.prepend(a);return}
         else{
           a.className='card book c'+i%4;a.dataset.g=l.grade;
           const s=document.createElement('span');s.className='label';s.append(h,p);a.append(s);

@@ -225,7 +225,7 @@ document.body.appendChild(Object.assign(document.createElement("script"),{src:"i
   const style=document.createElement('style');
   style.textContent=`
 a,button{-webkit-tap-highlight-color:transparent}
-html:root body header .nav{display:flex;flex-wrap:nowrap;justify-content:center;width:max-content;max-width:calc(100% - 16px);margin-inline:auto;gap:18px;padding:8px 12px}
+html:root body header .nav{display:flex;flex-wrap:nowrap;justify-content:center;width:max-content;max-width:calc(100% - 16px);margin-inline:auto;gap:18px;padding:4px 8px}
 html:root body header .links{margin:0}
 html body header .logo{display:flex;align-items:center;cursor:pointer}
 html body header .logo-icon{margin:0}
