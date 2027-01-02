@@ -1,7 +1,18 @@
 const SUPABASE_URL='https://byzxyegkxzuklyovdvok.supabase.co';
 const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
 (function(){
-  const LESSONS={salutations:'Se présenter',famille:'La famille',nombres:'Les nombres',couleurs:'Les couleurs',jours:'Les jours',temps:'Le temps',nourriture:'La nourriture',maison:'La maison'};
+  // قائمة الدروس الأساسية: [الاسم بالفرنسي، بالعربي، الصف]
+  const CORE={
+    salutations:['Se présenter','التحيات والتعارف',1],
+    famille:['La famille','الأسرة والأصدقاء',1],
+    nombres:['Les nombres','الأرقام',1],
+    couleurs:['Les couleurs','الألوان',1],
+    jours:['Les jours','الأيام',1],
+    temps:['Le temps','الوقت والمواعيد',1],
+    nourriture:['La nourriture','الأكل والمشروبات',2],
+    maison:['La maison','البيت والغرفة',2]
+  };
+  const LESSONS=Object.fromEntries(Object.entries(CORE).map(([id,l])=>[id,l[0]]));
   const KEY='yf_progress';
   const empty=()=>({lessons:[],scores:[],streak:0,last:''});
   const load=()=>{try{return Object.assign(empty(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return empty()}};
@@ -58,9 +69,10 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
     if(error){console.error(error);return}
     data.forEach(l=>{const id='u-'+l.id;extra.push({...l,id});LESSONS[id]=l.title});
   }
-  function drawLessons(){
+  // كارت الدرس في خريطة الرئيسية وفي صفحة الدروس
+  function drawLessons(list){
     const path=document.querySelector('.path'),books=document.querySelector('.books[data-view="#grade"]');
-    extra.forEach((l,i)=>{
+    list.forEach((l,i)=>{
       [path,books].filter(Boolean).forEach(box=>{
         const a=document.createElement('a'),h=document.createElement('h3'),p=document.createElement('p');
         a.href=href(l.id);h.dir='ltr';h.textContent=l.title;p.textContent=l.title_ar;
@@ -72,8 +84,8 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
         box.appendChild(a);
       });
     });
-    if(extra.length){dispatchEvent(new Event('hashchange'));dispatchEvent(new Event('scroll'))}
   }
+  drawLessons(Object.entries(CORE).map(([id,[title,title_ar,grade]])=>({id,title,title_ar,grade})));
 
   // لينك YouTube أو Drive ← لينك العرض جوه الصفحة
   function embed(url){
@@ -177,6 +189,9 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
     if(!nav||!d)return;
     let a=nav.querySelector('.auth-btn');
     if(!a){a=document.createElement('a');a.className='auth-btn';nav.appendChild(a)}
+    const key=JSON.stringify(d);
+    if(a.dataset.key===key)return; // نفس البيانات: مانرسمش الزرار من جديد
+    a.dataset.key=key;
     a.href=d.href;a.textContent=d.text;
     if(d.img){const i=document.createElement('img');i.alt='';i.src=d.img;a.prepend(i)}
   }
@@ -211,11 +226,12 @@ const SUPABASE_KEY='sb_publishable_Wummnjfv-JeZCCiFDYTfmg_4oeKn3RS';
       b.addEventListener('click',()=>{
         const on=!P.lessons.includes(page);
         setLesson(page,on);render();
-        toast(on?'برافو! 🔥 '+liveStreak()+' يوم متواصل'+((!user)?' · سجّل دخول عشان تتحفظ':''):'تصدق أنك فاشل');
+        toast(on?'برافو! 🔥 '+liveStreak()+' يوم متواصل'+((!user)?' · سجّل دخول عشان تتحفظ':''):'متسرع انت، خد بالك');
       });
       box.appendChild(w);
     }
-    drawLessons();
+    drawLessons(extra);
+    if(extra.length){dispatchEvent(new Event('hashchange'));dispatchEvent(new Event('scroll'))}
     // علامة ✅ على الدروس المكتملة في صفحة الدروس
     document.querySelectorAll('a.card[href]').forEach(a=>{
       const id=fromHref(a.getAttribute('href'));

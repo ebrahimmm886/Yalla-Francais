@@ -1,11 +1,19 @@
 (async()=>{
   const $=id=>document.getElementById(id);
+  // عرض آخر بيانات محفوظة فورًا لحد ما السيرفر يرد
+  const saved=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+  const me=saved('yf_me'),btn=saved('yf_btn');
+  if(me){$('name').textContent=me.name;$('email').textContent=me.email;$('initial').textContent=me.name.charAt(0)}
+  if(btn&&btn.img){$('me').style.setProperty('--pic',`url("${btn.img}")`);$('initial').hidden=true}
+  const P0=window.YF&&YF.progress;
+  if(P0){$('streak').textContent=YF.liveStreak();$('count').textContent=P0.lessons.length}
   await YF.ready;
   const P=YF.progress,u=YF.user,sb=YF.client,meta=(u&&u.user_metadata)||{};
   const el=(tag,props)=>Object.assign(document.createElement(tag),props);
   const name=meta.name||meta.full_name||(u?'يا بطل':'زائر');
   $('name').textContent=name;
   $('email').textContent=(u&&u.email)||'';
+  try{u?localStorage.setItem('yf_me',JSON.stringify({name,email:u.email||''})):localStorage.removeItem('yf_me')}catch(e){}
   $('initial').textContent=u?name.trim().charAt(0).toUpperCase():'؟';
 
   const ids=Object.keys(YF.LESSONS),done=ids.filter(i=>P.lessons.includes(i));
@@ -36,7 +44,7 @@
   $('actions').append(el('a',{className:'me-main',href:u?(next?YF.href(next):'lessons.html'):'login.html',textContent:u?(next?'خد الختم الجاي':'راجع دروسك'):'سجّل دخول'}));
   if(!u)return;
 
-  $('out-box').append(el('button',{type:'button',className:'btn',textContent:'تسجيل الخروج',onclick:async()=>{await YF.signOut();location.href='index.html'}}));
+  $('out-box').append(el('button',{type:'button',className:'btn',textContent:'تسجيل الخروج',onclick:async()=>{await YF.signOut();try{localStorage.removeItem('yf_me')}catch(e){}location.href='index.html'}}));
 
   // ----- الاسم -----
   const box=el('dialog',{className:'name-box'});

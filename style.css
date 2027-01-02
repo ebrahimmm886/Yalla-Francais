@@ -18,7 +18,7 @@ header{position:sticky;z-index:50}
   .logo{margin-inline-end:auto}
 }
 .logo-container{display:flex;align-items:center;gap:10px}
-.logo-container img{width:32px;height:32px;object-fit:contain;display:block}
+html body .nav .logo-icon{width:32px;height:32px}
 .logo-container .logo{display:flex;align-items:center;line-height:1;text-decoration:none}
 .section{padding:40px 0}
 .title{text-align:center;font-size:1.7rem;margin:36px 0 28px}
@@ -343,7 +343,7 @@ html body .logo-icon{margin:0 0 0 10px}
 
 
 /* شكل موحّد لكل الزراير */
-html:root .btn,
+html:root .btn:not(.is-done),
 html:root body .auth-btn,
 html:root body #google{
   background:linear-gradient(90deg,#5b4cf5,#8f86ff) !important;
@@ -356,10 +356,18 @@ html:root body #google{
 }
 html:root .btn .ic{color:#fff}
 html:root .btn:disabled{opacity:.45;cursor:default}
-.me-photo {
-    position: relative;
-    width: 100%;
-    height: 100svh;
-    min-height: 100svh;
-    max-height: none;
+@keyframes logo-glow{to{background-position:-200% 0}}
+
+/* خلفية أورورا */
+body::before,body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;will-change:transform;animation:aurora 14s ease-in-out infinite alternate}
+body::before{background:radial-gradient(closest-side at 72% 28%,#5b4cf566,transparent),radial-gradient(closest-side at 28% 55%,#3f8cff40,transparent)}
+body::after{background:radial-gradient(closest-side at 68% 78%,#ff6b7d38,transparent);animation-duration:19s;animation-direction:alternate-reverse}
+html.day body::before{opacity:.65}
+html.day body::after{opacity:.6}
+@keyframes aurora{from{transform:translate(-9%,-5%)}to{transform:translate(9%,7%) scale(1.15)}}
+@media(max-width:760px){
+  html:root .panel,html:root .card,html:root .btn,html:root .tab,html:root .chip,html:root .opt,html:root .say,html:root .nb,html:root footer{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none}
 }

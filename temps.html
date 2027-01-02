@@ -255,7 +255,7 @@
     if(!run||!target)return;
     const ok=fr(h,m,per)===fr(target.h,target.m,target.p);
     if(ok){score++;note('عاش يكوتش','ok')}
-    else note(' ماغلطش لما قولت انك فاشل: '+pad(target.h)+':'+pad(target.m),'err');
+    else note('متسرع انت، خد بالك! الإجابة الصح: '+pad(target.h)+':'+pad(target.m),'err');
     $('chCheck').disabled=true;
     tmo=setTimeout(()=>{
       if(q>=5)return finish();

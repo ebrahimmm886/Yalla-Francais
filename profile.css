@@ -2,9 +2,9 @@ body .section{padding:0}
 body:has(#me){padding-bottom:0}
 .me{--pic:linear-gradient(160deg,#6d5cff,#2a1f7a 55%,#d92f3c);position:relative;isolation:isolate;overflow:hidden;width:100%;margin-top:-90px;color:var(--ink);background:var(--paper)}
 /* صورة واحدة فقط؛ طبقة البلور تلتقط الصورة الموجودة خلفها بدل تكرارها */
-.me-photo{position:relative;height:100vh;height:100svh;max-height:1100px;display:grid;place-items:center;isolation:isolate}
-.me-photo::before{content:"";position:absolute;inset:0;background:var(--pic) center 25%/cover;-webkit-mask-image:linear-gradient(#000 54%,transparent 100%);mask-image:linear-gradient(#000 54%,transparent 100%)}
-.me-photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(26px) saturate(130%);backdrop-filter:blur(26px) saturate(130%);background:linear-gradient(to bottom,transparent 35%,var(--paper) 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 38%,#000 72%);mask-image:linear-gradient(to bottom,transparent 38%,#000 72%)}
+.me-photo{position:relative;width:100%;height:100vh;height:100svh;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.me-photo::before{content:"";position:absolute;inset:0;background:var(--pic) center 25%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.me-photo::after{content:"";position:absolute;inset:35% 0 0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background:linear-gradient(transparent,var(--paper));-webkit-mask-image:linear-gradient(transparent 38%,#000 72%);mask-image:linear-gradient(transparent 38%,#000 72%)}
 .me-photo span{position:relative;font-size:8rem;font-weight:700}
 .me-top{position:absolute;top:104px;left:5%;right:5%;display:flex;justify-content:space-between}
 .me-body{position:relative;width:min(560px,100%);margin:-230px auto 0;padding:0 20px 120px;text-align:center}
@@ -24,7 +24,7 @@ body:has(#me){padding-bottom:0}
 .fields{display:flex;gap:8px;align-items:center}
 .fields:not(:empty){margin-top:10px}
 .me-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.me-card{position:relative;aspect-ratio:1.1;border-radius:22px;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;font-size:1.05rem;background:linear-gradient(150deg,#6d5cff,#1d1650);transition:translate .25s}
+.me-card{position:relative;aspect-ratio:1.1;border-radius:22px;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;font-size:1.05rem;color:#fff;text-shadow:0 1px 6px #000c;background:linear-gradient(150deg,#6d5cff,#1d1650);transition:translate .25s}
 .me-card.k1{background:linear-gradient(150deg,#d9475c,#3b1030)}
 .me-card.k2{background:linear-gradient(150deg,#1f9d63,#0c2e2a)}
 .me-card.k3{background:linear-gradient(150deg,#c78a12,#3a2206)}
@@ -41,43 +41,6 @@ html body .me .me-out .btn{background:var(--glass);color:var(--ink);border-color
 .name-box .err{color:var(--red);font-size:.85rem}
 .name-box form>div{display:flex;gap:10px;justify-content:center}
 @media(max-width:760px){.name-box{width:90%}.name-box form{padding:18px}}
-  .me-photo {
-    position: relative;
-    width: 100%;
-    height: 100svh;
-    min-height: 100svh;
-    max-height: none;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-/* الصورة الأصلية */
-.me-photo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--pic) center 25% / cover no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-}
-
-/* طبقة البلور */
-.me-photo::after {
-    content: "";
-    position: absolute;
-    inset: 35% 0 0;
-    z-index: 2;
-    pointer-events: none;
-
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
-
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        var(--paper) 100%
-    );
-}
 /* صفحة الحساب: الفوتر يكون في نهاية المحتوى ولا يغطي زر تسجيل الخروج */
 html:root body:has(#me) footer{
   position:static;
